@@ -1,0 +1,748 @@
+{
+  "appTitle": "Snarf",
+  "@appTitle": {
+    "description": "Application name shown in the title bar, notifications and Android launcher."
+  },
+  "download": "Download",
+  "@download": {
+    "description": "Navigation destination, page title and the primary action button label."
+  },
+  "library": "Library",
+  "settings": "Settings",
+  "queueActions": "Queue actions",
+  "pauseAll": "Pause all",
+  "resumeAll": "Resume all",
+  "clearCompleted": "Clear completed",
+  "pageNotFound": "Page not found",
+  "@pageNotFound": {
+    "description": "Title of the go_router error screen."
+  },
+  "unmatchedPath": "No page matches {path}.",
+  "@unmatchedPath": {
+    "description": "Body of the error screen showing the unmatched URL path.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "backToDownloads": "Back to downloads",
+  "downloadStarted": "Download started.",
+  "downloadsQueued": "{count, plural, =1{1 download queued} other{{count} downloads queued}}",
+  "@downloadsQueued": {
+    "description": "Snackbar shown after queueing a playlist selection.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadAVideo": "Download a video",
+  "pasteDirectLinkAndroid": "Paste a site URL or a direct .mp4, .webm or .m4a link.",
+  "pasteSiteLinkDesktop": "Paste a link from YouTube or another supported site.",
+  "video": "Video",
+  "playlist": "Playlist",
+  "videoUrl": "Video URL",
+  "playlistUrl": "Playlist URL",
+  "urlHint": "https://…",
+  "@urlHint": {
+    "description": "Input hint for the URL field; keep the URL scheme unchanged."
+  },
+  "pasteFromClipboard": "Paste from clipboard",
+  "inspect": "Inspect",
+  "checking": "Checking…",
+  "activity": "Activity",
+  "noActiveDownloads": "No active downloads",
+  "quality": "Quality",
+  "qualityValue": "{label} · {extension}",
+  "@qualityValue": {
+    "description": "Selected quality shown under the Quality label, e.g. '1080p · mp4'.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "extension": {
+        "type": "String"
+      }
+    }
+  },
+  "change": "Change",
+  "videosCount": "{count, plural, =1{1 video} other{{count} videos}}",
+  "@videosCount": {
+    "description": "Playlist entry count shown on the playlist card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "qualityForAllVideos": "Quality for all videos",
+  "selectVideos": "Select videos ({count})",
+  "@selectVideos": {
+    "description": "Button that opens the playlist entry picker.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unknownChannel": "Unknown channel",
+  "dismiss": "Dismiss",
+  "formatBest": "Best",
+  "formatAudio": "Audio",
+  "formatBestQuality": "Best quality",
+  "formatAudioOnly": "Audio only",
+  "formatPlusAudio": "{label} + {audio}",
+  "@formatPlusAudio": {
+    "description": "Label of a merged video-only format plus an audio track.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "audio": {
+        "type": "String"
+      }
+    }
+  },
+  "resumeDownload": "Resume download",
+  "pauseDownload": "Pause download",
+  "retryDownload": "Retry download",
+  "cancelDownload": "Cancel download",
+  "moreActions": "More actions",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "reorderDownload": "Drag to reorder download",
+  "secondsLeft": "{seconds}s left",
+  "@secondsLeft": {
+    "description": "Download ETA in seconds, shown in the activity card and foreground notification.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "queuedRetry": "Retry {attempt} · {error}",
+  "@queuedRetry": {
+    "description": "Status line for a queued download waiting to be retried.",
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "queued": "Queued",
+  "pausedStatus": "Paused · {percent}%",
+  "@pausedStatus": {
+    "description": "Status line for a paused download.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "failed": "Failed",
+  "canceled": "Canceled",
+  "completed": "Completed",
+  "speedKB": "{value} KB/s",
+  "@speedKB": {
+    "description": "Download speed in kilobytes per second.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "speedMB": "{value} MB/s",
+  "@speedMB": {
+    "description": "Download speed in megabytes per second.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "shortDuration": "{minutes}m {seconds}s",
+  "@shortDuration": {
+    "description": "Compact duration such as '3m 05s'. The seconds placeholder already includes zero padding.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "bytesKB": "{value} KB",
+  "@bytesKB": {
+    "description": "File size in kilobytes.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "bytesMB": "{value} MB",
+  "@bytesMB": {
+    "description": "File size in megabytes.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "fpsUnit": "{count} fps",
+  "@fpsUnit": {
+    "description": "Frame rate shown in the format details row.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bitrateUnit": "{count} kbps",
+  "@bitrateUnit": {
+    "description": "Bitrate shown in the format details row.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chooseQuality": "Choose quality",
+  "recommended": "Recommended",
+  "allFormats": "All formats",
+  "mergeWithAudio": "Merge with audio",
+  "cancel": "Cancel",
+  "useFormat": "Use format",
+  "downloadPlaylist": "Download playlist",
+  "selectAll": "Select all",
+  "deselectAll": "Deselect all",
+  "addToQueue": "{count, plural, =1{Add 1 to queue} other{Add {count} to queue}}",
+  "@addToQueue": {
+    "description": "Confirm button in the playlist picker.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortDownloads": "Sort downloads",
+  "sortBy": "Sort by",
+  "sortDate": "Date",
+  "sortName": "Name",
+  "sortSize": "Size",
+  "sortAscending": "Ascending",
+  "sortDescending": "Descending",
+  "newestFirst": "Newest first",
+  "oldestFirst": "Oldest first",
+  "name": "Name",
+  "largestFirst": "Largest first",
+  "searchDownloads": "Search downloads",
+  "nothingDownloadedYet": "Nothing downloaded yet",
+  "noMatchingDownloads": "No matching downloads",
+  "finishedDownloadsAppearHere": "Finished downloads will appear here.",
+  "tryDifferentSearch": "Try a different search term.",
+  "selectDownloadForDetails": "Select a download to see its details.",
+  "downloadNotFound": "This download no longer exists.",
+  "deleteDownloadTitle": "Delete download?",
+  "deleteDownloadBody": "“{title}” will be removed from your device. This cannot be undone.",
+  "@deleteDownloadBody": {
+    "description": "Confirmation body for deleting a completed download.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Delete",
+  "downloadDeleted": "Download deleted.",
+  "undo": "Undo",
+  "renameDownload": "Rename download",
+  "save": "Save",
+  "couldNotRename": "Could not rename the file on disk.",
+  "open": "Open",
+  "share": "Share",
+  "rename": "Rename",
+  "partOf": "Part {index} of {playlist}",
+  "@partOf": {
+    "description": "Playlist position shown in a completed download's details.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "playlist": {
+        "type": "String"
+      }
+    }
+  },
+  "engine": "Engine",
+  "androidEngineNote": "Android bundles yt-dlp, ffmpeg and aria2c as native libraries, so site URLs and audio merging work on this device too.",
+  "ytDlpPath": "yt-dlp path",
+  "ffmpegPath": "ffmpeg path",
+  "aria2cPath": "aria2c path",
+  "useAria2c": "Use aria2c downloader",
+  "@useAria2c": {
+    "description": "Opt-in toggle for yt-dlp's external downloader."
+  },
+  "useAria2cSubtitle": "Multi-connection downloads for direct URLs; fragmented formats still use the native downloader.",
+  "toolAvailable": "{tool}: {path}",
+  "@toolAvailable": {
+    "description": "Result of checking a bundled engine tool, e.g. 'ffmpeg: /path/to/ffmpeg'.",
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      },
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "toolMissing": "{tool} was not found.",
+  "@toolMissing": {
+    "description": "Result of checking a missing engine tool.",
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "componentUpdates": "Component updates",
+  "componentUpdatesSubtitle": "Versions of every bundled download component.",
+  "manageUpdates": "Manage updates",
+  "updateComponent": "Check for updates",
+  "recheckComponent": "Recheck version",
+  "bundledWithApp": "Bundled in the app — update by reinstalling",
+  "bundledWithRelease": "Bundled with the release — reinstall to replace",
+  "componentVersion": "Version {version}",
+  "@componentVersion": {
+    "description": "Version line in the component update manager.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "autoDetect": "Auto-detect",
+  "check": "Check",
+  "updateYtDlp": "Update yt-dlp",
+  "ytDlpNotFound": "yt-dlp was not found.",
+  "ytDlpNotFoundSettings": "yt-dlp was not found. Set its path in Settings or run tool/setup_binaries.sh.",
+  "ytDlpUpToDate": "yt-dlp is up to date.",
+  "updateFailed": "Update failed: {error}",
+  "@updateFailed": {
+    "description": "Snackbar shown when yt-dlp self-update fails.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsSettings": "Downloads",
+  "outputFolder": "Output folder",
+  "filenameTemplate": "Filename template",
+  "filenameTemplateHint": "%(title)s.%(ext)s",
+  "queueSettings": "Queue",
+  "concurrentDownloads": "Concurrent downloads",
+  "retriesOff": "Off",
+  "automaticRetries": "Automatic retries",
+  "retryOnFailure": "Retry on failure",
+  "completionNotifications": "Completion notifications",
+  "appearance": "Appearance",
+  "theme": "Theme",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "dynamicColor": "Dynamic color",
+  "dynamicColorSubtitle": "Use colors from your wallpaper",
+  "language": "Language",
+  "extraArgs": "Extra args",
+  "extraArgsHint": "e.g. --rate-limit 1M",
+  "extraArgsInvalid": "Extra args must be empty or start with --",
+  "quickDownloadMode": "Quick download mode",
+  "quickDownloadModeSubtitle": "Start downloads immediately without inspecting",
+  "incognitoMode": "Incognito mode",
+  "incognitoModeSubtitle": "Don't save download history or logs",
+  "navOrder": "Navigation order",
+  "navOrderSubtitle": "Drag to reorder, toggle to hide destinations",
+  "libraryLayout": "Library layout",
+  "libraryLayoutList": "List",
+  "libraryLayoutGrid": "Grid",
+  "libraryLayoutCompact": "Compact",
+  "coreTab": "Core",
+  "packagesTab": "Packages",
+  "notAvailableOnAndroid": "Not available on Android",
+  "notInstalled": "Not installed",
+  "includePrerelease": "Include pre-release packages",
+  "appCache": "App cache",
+  "leftoverParts": "Leftover .part files",
+  "noFilesToClean": "No files to clean",
+  "clear": "Clear",
+  "backupRestore": "Backup & restore",
+  "createBackup": "Create backup",
+  "restoreBackup": "Restore backup",
+  "autoBackup": "Automatic backups",
+  "autoBackupSubtitle": "Create a backup once per week",
+  "backupCreated": "Backup created: {path}",
+  "restoreBackupBody": "This will overwrite your current settings. Continue?",
+  "noBackups": "No backups found",
+  "packageUpdateExternal": "Packages must be updated with your system package manager.",
+  "restoreSuccess": "Backup restored successfully",
+  "restoreFailed": "Failed to restore backup: {error}",
+  "filesManager": "Files manager",
+  "clearAllCaches": "Clear all caches",
+  "cacheSize": "{size}",
+  "poTokenProvider": "Use built-in PO token provider",
+  "poTokenProviderSubtitle": "Host a local PO token server for YouTube",
+  "poTokenActive": "Server active on port {port}",
+  "poTokenRequiresDeno": "Install Deno package to enable",
+  "filterAll": "All",
+  "filterVideo": "Video",
+  "filterAudio": "Audio",
+  "commandTemplates": "Command templates",
+  "commandTemplatesSubtitle": "Save and reuse yt-dlp argument templates",
+  "recommendationsTitle": "Quick start",
+  "recommendationQuickHint": "Enable quick download mode in Settings for one-tap downloads",
+  "recommendationPlaylistHint": "Switch to Playlist above to download multiple videos at once",
+  "noActiveDownloadsHint": "Paste a URL above to start your first download",
+  "scheduleInPast": "Scheduled time must be in the future.",
+  "noTemplates": "No templates saved",
+  "editTemplate": "Edit template",
+  "deleteTemplate": "Delete template",
+  "newTemplate": "New template",
+  "templateLabel": "Template label",
+  "templateArgs": "yt-dlp arguments",
+  "templateArgsHint": "e.g. --sponsorblock-mark all --write-subs",
+  "scheduleDownload": "Schedule download",
+  "scheduleDownloadSubtitle": "Pick date and time",
+  "scheduledFor": "Scheduled for {date} at {time}",
+  "scheduledStatus": "Scheduled",
+  "duplicateDownloadTitle": "Download already exists",
+  "duplicateDownloadBody": "This URL is already in your {location}.",
+  "duplicateDownloadQueue": "queue",
+  "duplicateDownloadLibrary": "library",
+  "resumeExisting": "Resume existing",
+  "downloadAnyway": "Download anyway",
+  "searchHistory": "Search history",
+  "clearHistory": "Clear history",
+  "failedFetches": "Failed to fetch ({count})",
+  "retryAll": "Retry all",
+  "downloadFetched": "Download fetched",
+  "shareCardAudio": "Audio",
+  "shareCardVideo": "Video",
+  "quickDownload": "Quick download",
+  "quickDownloadTooltip": "Quick download with best quality",
+  "searchHistoryHint": "Select a previously used URL",
+  "customize": "Customize",
+  "clipboardQuickButton": "Process clipboard link",
+  "swipeRetry": "Swipe left to retry",
+  "swipeDelete": "Swipe right to delete",
+  "enterVideoUrl": "Enter a video URL.",
+  "urlHasLineBreaks": "URL must not contain line breaks.",
+  "urlStartsWithDash": "URLs cannot start with \"-\".",
+  "urlMustBeHttp": "Use an http:// or https:// URL.",
+  "urlMissingHost": "URL is missing a host.",
+  "invalidJsonResponse": "yt-dlp did not return a JSON object.",
+  "untitledVideo": "Untitled video",
+  "untitledItem": "Untitled item",
+  "untitledPlaylist": "Untitled playlist",
+  "interruptedDownload": "Download was interrupted.",
+  "retryStatus": "Retry {attempt}/{max}: {message}",
+  "@retryStatus": {
+    "description": "Retry counter stored on a queued task.",
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadCompleteNotification": "Download complete",
+  "downloadFailedNotification": "Download failed",
+  "androidUnsupportedLink": "This link needs yt-dlp, which cannot run on Android. Use a direct .mp4/.webm/.m4a URL, or download on desktop.",
+  "dateLabel": "{day} {month} {year}",
+  "@dateLabel": {
+    "description": "Short localized date used in the library list, e.g. '5 Jan 2026'.",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "monthJanuary": "Jan",
+  "monthFebruary": "Feb",
+  "monthMarch": "Mar",
+  "monthApril": "Apr",
+  "monthMay": "May",
+  "monthJune": "Jun",
+  "monthJuly": "Jul",
+  "monthAugust": "Aug",
+  "monthSeptember": "Sep",
+  "monthOctober": "Oct",
+  "monthNovember": "Nov",
+  "monthDecember": "Dec",
+  "savedTo": "Saved to {fileName}",
+  "@savedTo": {
+    "description": "Notification body naming the downloaded file.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "typeAudio": "Audio",
+  "typeVideo": "Video",
+  "typeCommand": "Command",
+  "downloadTitleField": "Title",
+  "downloadAuthorField": "Author",
+  "downloadContainer": "Container",
+  "templatesSection": "Command templates",
+  "embedMetadataOption": "Embed metadata",
+  "embedSubsOption": "Embed subtitles",
+  "writeSubsOption": "Save subtitles",
+  "addChaptersOption": "Add chapters",
+  "embedThumbnailOption": "Embed thumbnail",
+  "sponsorBlockOption": "SponsorBlock",
+  "networkOptions": "Network options",
+  "cookieProfile": "Cookies file path",
+  "proxyUrl": "Proxy URL",
+  "limitRate": "Limit rate (e.g. 1M)",
+  "saveForLater": "Save for later",
+  "selectAllResults": "Select all",
+  "invertSelection": "Invert selection",
+  "clearResults": "Clear results",
+  "resultsCount": "{count} results",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadSelected": "Download {count}",
+  "@downloadSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "failedSearches": "Failed to fetch: {items}",
+  "@failedSearches": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "allOptions": "All options",
+  "alsoAudioSetting": "Also download as audio",
+  "archivePath": "Download archive file",
+  "audioBitrateSetting": "Audio bitrate (kbps)",
+  "audioFormatSetting": "Audio format",
+  "autoUpdate": "Auto-update yt-dlp on startup",
+  "bufferSize": "Buffer size",
+  "channelMaster": "Master",
+  "channelNightly": "Nightly",
+  "channelStable": "Stable",
+  "checkClipboardSetting": "Check clipboard for links",
+  "checkNow": "Check now",
+  "cleanupCadence": "Clean up leftover downloads",
+  "concurrentFragmentsSetting": "Concurrent fragments",
+  "cookieName": "Name",
+  "cookieSaved": "Cookies saved",
+  "cookiesSubtitle": "Import cookies for private or age-restricted content",
+  "cookiesTextHint": "Paste Netscape cookies.txt content",
+  "cookiesTitle": "Cookies",
+  "customHeaders": "Custom headers (Name: value, one per line)",
+  "delayMax": "Maximum delay between downloads (seconds)",
+  "delayMin": "Minimum delay between downloads (seconds)",
+  "deleteCookie": "Delete",
+  "downloadCardSections": "Download card sections",
+  "downloadCardSectionsHint": "Choose which sections appear in the download card",
+  "downloadSettings": "Downloads",
+  "duplicateArchive": "Download archive",
+  "duplicateFullConfig": "Full configuration",
+  "duplicateModeSetting": "Prevent duplicate downloads",
+  "duplicateOff": "Off",
+  "duplicateUrlType": "URL and type",
+  "exportCookies": "Copy cookies",
+  "forceIpv4Setting": "Force IPv4",
+  "formatFilter": "Format filter",
+  "formatFilterSmallest": "Smallest per resolution",
+  "formatFilterSuggested": "Suggested",
+  "formatOrder": "Format order",
+  "formatSettings": "Format",
+  "geoBypassSetting": "Geo bypass",
+  "hideThumbnails": "Hide thumbnails",
+  "importCookiesClipboard": "Import cookies from clipboard",
+  "logDownloadsSetting": "Log every download",
+  "logsCleared": "Logs cleared",
+  "logsTitle": "Download logs",
+  "logWrap": "Wrap text",
+  "matchFiltersSetting": "Match filter (yt-dlp)",
+  "maxDownloadsSetting": "Maximum downloads",
+  "maxSleepIntervalSetting": "Maximum sleep interval (seconds)",
+  "meteredGuard": "Wait for Wi-Fi on metered networks",
+  "mtimeSetting": "Use Last-Modified as file time",
+  "networkSettings": "Network",
+  "newCookie": "New cookie",
+  "newSource": "New source",
+  "noCookies": "No cookies imported",
+  "noLogs": "No logs yet",
+  "noSources": "No observed sources",
+  "pauseSource": "Pause",
+  "playlistItemsSetting": "Playlist items (e.g. 1-5)",
+  "preferredSearchEngine": "Preferred search engine",
+  "preferredType": "Preferred download type",
+  "processingSettings": "Processing",
+  "rememberType": "Remember last download type",
+  "remuxOnlySetting": "Remux instead of recode",
+  "rescanSource": "Rescan",
+  "resetSection": "Reset",
+  "resumeSource": "Resume",
+  "scheduleWindowSetting": "Only download during a time window",
+  "searchCount": "Results per search",
+  "setPermissions": "set permissions",
+  "showDownloadCardSetting": "Show download card",
+  "skipBacklog": "Skip current backlog",
+  "sleepIntervalSetting": "Sleep interval (seconds)",
+  "socketTimeoutSetting": "Socket timeout (seconds)",
+  "sourceConfig": "Source configuration",
+  "sourceEveryDays": "Every N days",
+  "sourceEveryHours": "Every N hours",
+  "sourceEveryWeeks": "Every N weeks",
+  "sourceGetNewOnly": "Get new uploads only",
+  "sourceNextRun": "Next: {value}",
+  "sourcePaused": "Paused",
+  "sourceProcessed": "{count} processed",
+  "sourceRetryMissing": "Retry missing downloads",
+  "sourceRuns": "{count} runs",
+  "sourcesTitle": "Observe sources",
+  "sourceSync": "Sync with source",
+  "sourceUrl": "Source URL",
+  "sponsorBlockApi": "SponsorBlock API URL",
+  "sponsorBlockCategories": "SponsorBlock categories",
+  "subLanguages": "Subtitle languages",
+  "subtitleFormat": "Subtitle format",
+  "thumbnailFormatSetting": "Thumbnail format",
+  "updateAvailable": "New: {version}",
+  "updateChannel": "yt-dlp update channel",
+  "updateFormatsOnOpen": "Update formats when opening the card",
+  "updateWhileDownloading": "Update yt-dlp while downloading",
+  "updatingSettings": "Updating",
+  "useCookiesSetting": "Use cookies",
+  "userAgent": "User-Agent",
+  "videoFormatSetting": "Video format",
+  "windowEnd": "Window end (HH:mm)",
+  "windowStart": "Window start (HH:mm)",
+  "writeAutoSubsSetting": "Save automatic subtitles",
+  "writeDescriptionSetting": "Save description",
+  "writeThumbnailSetting": "Save thumbnail",
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@sourceNextRun": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@sourceProcessed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@sourceRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedDownloads": "Saved downloads",
+  "selectBetween": "Select between",
+  "reverseList": "Reverse",
+  "exportTemplates": "Export templates",
+  "importTemplates": "Import templates",
+  "templatesExported": "Templates copied to clipboard",
+  "templatesImported": "Templates imported",
+  "templatesImportInvalid": "Clipboard does not contain valid templates",
+  "writeInfoJsonSetting": "Write info JSON",
+  "splitChaptersSetting": "Split by chapters",
+  "cookiesFromBrowser": "Cookies from browser (e.g. firefox)",
+  "usernameSetting": "Username",
+  "passwordSetting": "Password",
+  "videoPasswordSetting": "Video password",
+  "extractorArgsSetting": "Extractor arguments (e.g. youtube:player_client=web)",
+  "youtubePlayerClient": "YouTube player client",
+  "abortOnErrorSetting": "Abort on error",
+  "overwritesSetting": "Overwrite existing files",
+  "terminalTitle": "Terminal",
+  "terminalUrl": "URL (optional)",
+  "terminalArgsHint": "yt-dlp arguments",
+  "terminalRun": "Run command",
+  "terminalOutput": "Output",
+  "terminalInsertTemplate": "Insert template",
+  "terminalEmpty": "No output yet",
+  "downloadSections": "Sections (e.g. *10:15-inf, one per line)",
+  "forceKeyframesSetting": "Force keyframes at cuts",
+  "cropSetting": "Crop (width:height:x:y)",
+  "liveFromStartSetting": "Live from start",
+  "waitForVideoSetting": "Wait for scheduled stream",
+  "waitForVideoMin": "Min wait (minutes)",
+  "waitForVideoMax": "Max wait (minutes)",
+  "customChannels": "Custom update channels",
+  "customChannelHint": "Use a fork or mirror repository (owner/repo)",
+  "addChannel": "Add channel",
+  "channelName": "Channel name",
+  "channelRepo": "GitHub repository",
+  "deleteChannel": "Delete channel",
+  "exportBackupClipboard": "Copy backup",
+  "importBackupClipboard": "Paste backup",
+  "backupCopied": "Backup copied to clipboard",
+  "backupImportInvalid": "Clipboard does not contain a valid backup",
+  "paneResizeHandle": "Resize supporting pane",
+  "@paneResizeHandle": {
+    "description": "Semantic label for the draggable divider between the primary and supporting panes on wide windows."
+  },
+  "paneWidth": "Pane width: {width} pixels",
+  "@paneWidth": {
+    "description": "Current width of the resizable supporting pane.",
+    "placeholders": {
+      "width": {
+        "type": "int"
+      }
+    }
+  },
+  "collapsePane": "Collapse supporting pane",
+  "expandPane": "Expand supporting pane",
+  "railModeSetting": "Navigation rail",
+  "railModeAuto": "Automatic",
+  "railModeCollapsed": "Always collapsed",
+  "railModeExpanded": "Always expanded",
+  "sideSheetPickerSetting": "Side-sheet format picker on wide windows",
+  "toggleNavigationRail": "Show or hide navigation labels",
+  "resetPaneWidth": "Reset pane width"
+}

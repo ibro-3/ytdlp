@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.1
+Name=Snarf
+Comment=Download videos with yt-dlp
+Exec=snarf
+Icon=snarf
+Categories=AudioVideo;Video;Network;
+Terminal=false
