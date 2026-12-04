@@ -20,9 +20,12 @@ class MainActivity : FlutterActivity() {
     companion object {
         private const val CHANNEL = "com.ibro3.snarf/platform"
         private const val LINK_CHANNEL = "com.ibro3.snarf/link"
+        const val NOTIFICATION_RETRY_ACTION = "com.ibro3.snarf.NOTIFICATION_RETRY"
+        const val EXTRA_TASK_ID = "taskId"
     }
 
     private var linkChannel: MethodChannel? = null
+    private var platformChannel: MethodChannel? = null
     private var pendingLink: String? = null
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
@@ -37,6 +40,7 @@ class MainActivity : FlutterActivity() {
             pendingLink = link
             linkChannel?.invokeMethod("newLink", link)
         }
+        handleNotificationRetry(intent)
     }
 
     private fun extractLink(intent: Intent?): String? {
@@ -66,8 +70,8 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
-            .setMethodCallHandler { call, result ->
+        platformChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
+        platformChannel?.setMethodCallHandler { call, result ->
                 when (call.method) {
                     "openFile" -> {
                         val path = call.argument<String>("path")
@@ -109,6 +113,7 @@ class MainActivity : FlutterActivity() {
                             call.argument<String>("title") ?: "Download",
                             call.argument<String>("body") ?: "",
                             call.argument<Boolean>("failure") == true,
+                            call.argument<String>("taskId"),
                         )
                         result.success(true)
                     }
@@ -130,7 +135,7 @@ class MainActivity : FlutterActivity() {
             }
     }
 
-    private fun notifyCompletion(title: String, body: String, failure: Boolean) {
+    private fun notifyCompletion(title: String, body: String, failure: Boolean, taskId: String?) {
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
@@ -151,7 +156,7 @@ class MainActivity : FlutterActivity() {
                     PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
                 )
             }
-        val notification = NotificationCompat.Builder(this, "downloads_complete")
+        val builder = NotificationCompat.Builder(this, "downloads_complete")
             .setSmallIcon(
                 if (failure) android.R.drawable.stat_notify_error
                 else android.R.drawable.stat_sys_download_done
@@ -164,8 +169,36 @@ class MainActivity : FlutterActivity() {
                 if (failure) NotificationCompat.PRIORITY_HIGH
                 else NotificationCompat.PRIORITY_DEFAULT
             )
-            .build()
-        manager.notify(title.hashCode() + body.hashCode(), notification)
+        if (openIntent != null) {
+            // Explicit action button in addition to tapping the notification.
+            builder.addAction(
+                android.R.drawable.ic_menu_view,
+                "Open",
+                openIntent,
+            )
+        }
+        if (failure && !taskId.isNullOrEmpty()) {
+            val retryIntent = Intent(this, NotificationActionReceiver::class.java)
+                .setAction(NOTIFICATION_RETRY_ACTION)
+                .putExtra(EXTRA_TASK_ID, taskId)
+            val retryPending = PendingIntent.getBroadcast(
+                this,
+                taskId.hashCode(),
+                retryIntent,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+            builder.addAction(android.R.drawable.ic_menu_revert, "Retry", retryPending)
+        }
+        manager.notify(title.hashCode() + body.hashCode(), builder.build())
+    }
+
+    private fun handleNotificationRetry(intent: Intent?) {
+        if (intent?.action != NOTIFICATION_RETRY_ACTION) return
+        val taskId = intent.getStringExtra(EXTRA_TASK_ID) ?: return
+        platformChannel?.invokeMethod(
+            "onNotificationAction",
+            mapOf("action" to "retry", "taskId" to taskId),
+        )
     }
 
     private fun openFile(path: String): Boolean {

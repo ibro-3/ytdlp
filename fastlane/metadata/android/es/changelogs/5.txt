@@ -1,0 +1,1 @@
+Variante F-Droid con actualizaciones en tiempo de ejecución desactivadas, avisos completos y permiso de estado de red.

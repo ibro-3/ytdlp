@@ -21,6 +21,29 @@ android {
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
+    buildFeatures {
+        buildConfig = true
+    }
+
+    dependenciesInfo {
+        // F-Droid rejects Android Gradle Plugin's extra dependency metadata
+        // signing block. Keep release artifacts reproducible and scanner-clean.
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("full") {
+            dimension = "distribution"
+            buildConfigField("boolean", "FDROID", "false")
+        }
+        create("fdroid") {
+            dimension = "distribution"
+            buildConfigField("boolean", "FDROID", "true")
+        }
+    }
+
     signingConfigs {
         create("release") {
             if (hasReleaseKeystore) {
@@ -54,6 +77,8 @@ android {
         // entry names and unzip them at runtime; AGP must extract them.
         jniLibs {
             useLegacyPackaging = true
+            // youtubedl-android uses .zip.so archives, not ELF shared objects.
+            keepDebugSymbols += "**/*.so"
         }
     }
 

@@ -1,0 +1,1 @@
+F-Droid-ready build flavor with runtime updates disabled, complete Android notices, metered-network permission, and reproducibility documentation.

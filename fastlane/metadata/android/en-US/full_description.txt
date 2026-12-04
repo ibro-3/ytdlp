@@ -1,0 +1,7 @@
+Snarf is a Material 3 download manager for video and audio powered by yt-dlp, with bundled ffmpeg and optional aria2c.
+
+Paste links or keyword searches, inspect formats, choose quality and audio/video processing, queue downloads, retry failures, keep a local library, schedule saved downloads, and observe sources for new uploads. Playlists, SponsorBlock, subtitles, metadata, cookies, and custom extractor/network options are supported. The app works with arbitrary user-selected http(s) sites supported by yt-dlp; availability and formats depend on each service.
+
+Snarf has no ads, analytics, tracking SDK, or proprietary cloud service. Downloads and update checks contact only user-selected sites and, in non-F-Droid builds, explicitly enabled update sources. F-Droid builds disable runtime component updates; updates are delivered through F-Droid. User-entered cookies, credentials, proxies, custom headers, and backups can contain sensitive information and remain under user control. No app telemetry is sent.
+
+Snarf is GPLv3-only and bundles FOSS components under their own licenses. Android requests network, notification, foreground-service, and network-state permissions for downloads, progress, completion alerts, and metered-network controls. Downloaded files are stored in app-specific storage or a user-selected folder.

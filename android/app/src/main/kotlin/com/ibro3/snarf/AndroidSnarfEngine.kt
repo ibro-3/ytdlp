@@ -115,21 +115,27 @@ class AndroidSnarfEngine(
                         }
                     }
                     "update" -> {
-                        val error = initialize()
-                        if (error != null) {
-                            resultOnMain { result.error("ENGINE", error, null) }
-                        } else {
-                            val channel = call.argument<String>("channel") ?: "stable"
-                            if (channel == "stable") {
-                                YoutubeDL.getInstance().updateYoutubeDL(context.applicationContext)
-                            } else {
-                                val request = YoutubeDLRequest("")
-                                request.addCommands(
-                                    listOf("-U", "--update-to", "$channel@latest")
-                                )
-                                YoutubeDL.getInstance().execute(request)
+                        if (BuildConfig.FDROID) {
+                            resultOnMain {
+                                result.error("FDROID", "Runtime updates are disabled in F-Droid builds", null)
                             }
-                            resultOnMain { result.success(true) }
+                        } else {
+                            val error = initialize()
+                            if (error != null) {
+                                resultOnMain { result.error("ENGINE", error, null) }
+                            } else {
+                                val channel = call.argument<String>("channel") ?: "stable"
+                                if (channel == "stable") {
+                                    YoutubeDL.getInstance().updateYoutubeDL(context.applicationContext)
+                                } else {
+                                    val request = YoutubeDLRequest("")
+                                    request.addCommands(
+                                        listOf("-U", "--update-to", "$channel@latest")
+                                    )
+                                    YoutubeDL.getInstance().execute(request)
+                                }
+                                resultOnMain { result.success(true) }
+                            }
                         }
                     }
                     else -> resultOnMain { result.notImplemented() }

@@ -1,0 +1,7 @@
+Snarf es un gestor de descargas Material 3 para video y audio basado en yt-dlp, con ffmpeg incluido y aria2c opcional.
+
+Pega enlaces o búsquedas, inspecciona formatos, elige calidad y procesamiento, organiza una cola, reintenta errores, conserva una biblioteca local, guarda descargas para más tarde y observa fuentes. Admite listas, SponsorBlock, subtítulos, metadatos, cookies y opciones de red. La disponibilidad depende de cada servicio y sitio.
+
+Snarf no incluye publicidad, análisis, rastreadores ni servicios propietarios. Las compilaciones F-Droid desactivan las actualizaciones en tiempo de ejecución; las actualizaciones llegan por F-Droid. Los datos sensibles introducidos por el usuario, incluidas cookies, credenciales y copias de seguridad, permanecen bajo su control. No se envía telemetría.
+
+Snarf tiene licencia GPLv3-only y componentes FOSS bajo sus licencias. Requiere permisos de red, notificaciones, servicio en primer plano y estado de red.
