@@ -1431,4 +1431,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetPaneWidth => 'Reset pane width';
+
+  @override
+  String get searching => 'Searching…';
+
+  @override
+  String get sourceInterval => 'Repeat every (N)';
+
+  @override
+  String get sourceWeekdays => 'Days of week';
+
+  @override
+  String get sourceDayOfMonth => 'Day of month (0 = any)';
+
+  @override
+  String get sourceMaxRuns => 'Maximum runs (0 = unlimited)';
+
+  @override
+  String get deleteSource => 'Delete source';
+
+  @override
+  String get weekdayMon => 'Mon';
+
+  @override
+  String get weekdayTue => 'Tue';
+
+  @override
+  String get weekdayWed => 'Wed';
+
+  @override
+  String get weekdayThu => 'Thu';
+
+  @override
+  String get weekdayFri => 'Fri';
+
+  @override
+  String get weekdaySat => 'Sat';
+
+  @override
+  String get weekdaySun => 'Sun';
+
+  @override
+  String get cardSectionAudio => 'Audio options';
+
+  @override
+  String get cardSectionVideo => 'Video options';
+
+  @override
+  String get cookiesEmpty => 'Paste cookie content first';
+
+  @override
+  String get updateCheckFailed => 'Could not check for updates';
+
+  @override
+  String filesClearFailed(int count) {
+    return 'Could not delete $count file(s)';
+  }
+
+  @override
+  String get shareInspectFailed => 'Could not load details for this link';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get increaseFontSize => 'Increase text size';
+
+  @override
+  String get decreaseFontSize => 'Decrease text size';
+
+  @override
+  String get clearSchedule => 'Clear schedule';
+
+  @override
+  String get clearLogs => 'Clear logs';
+
+  @override
+  String get clearLogsBody =>
+      'All download logs will be deleted. This cannot be undone.';
+
+  @override
+  String get noFormats => 'No formats available';
+
+  @override
+  String get noPlaylistEntries => 'No playable entries in this playlist';
+
+  @override
+  String get loadFailed => 'Could not load';
+
+  @override
+  String get confirmDelete => 'Delete this item?';
+
+  @override
+  String get recentCompletions => 'Recently completed';
+
+  @override
+  String get contrastLevel => 'Contrast';
+
+  @override
+  String get contrastStandard => 'Standard';
+
+  @override
+  String get contrastMedium => 'Medium';
+
+  @override
+  String get contrastHigh => 'High';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get filtersLabel => 'Filter';
 }

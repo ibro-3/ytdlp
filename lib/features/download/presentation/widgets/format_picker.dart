@@ -6,6 +6,7 @@ import '../../../../core/l10n.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/connected_button_group.dart';
+import '../../../../shared/state_view.dart';
 import '../../../settings/application/settings_controller.dart';
 import '../../../settings/data/app_settings.dart';
 import '../../data/video_info.dart';
@@ -53,23 +54,28 @@ Future<FormatOption?> showFormatPicker(
       (MediaQuery.sizeOf(context).width >= AppTokens.largeBreakpoint &&
           sideSheetEnabled);
   if (sideSheet) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return showGeneralDialog<FormatOption>(
       context: context,
       barrierDismissible: true,
       barrierLabel: l10nOf(context).cancel,
       barrierColor: scheme.scrim.withValues(alpha: 0.32),
       // My design decision (not in M3): M3 publishes spring tokens, not a
-      // side-sheet page-transition duration for Flutter's dialog route.
-      transitionDuration: const Duration(milliseconds: 200),
+      // side-sheet page-transition duration for Flutter's dialog route. A
+      // reduced-motion request collapses it to an immediate change.
+      transitionDuration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 200),
       pageBuilder: (context, animation, secondaryAnimation) => Align(
-        alignment: Alignment.centerRight,
+        // Directional alignment mirrors the sheet in RTL layouts.
+        alignment: AlignmentDirectional.centerEnd,
         child: SizedBox(
           width: AppTokens.sideSheetMaxWidth,
           child: Dialog(
             backgroundColor: scheme.surfaceContainerLow,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.horizontal(
-                left: Radius.circular(AppTokens.sideSheetRadius),
+              borderRadius: BorderRadiusDirectional.horizontal(
+                start: Radius.circular(AppTokens.sideSheetRadius),
               ),
             ),
             insetPadding: EdgeInsets.zero,
@@ -359,24 +365,29 @@ class _FormatPickerViewState extends State<_FormatPickerView> {
           ),
           const SizedBox(height: 12),
           Flexible(
-            child: RadioGroup<String>(
-              groupValue: _selectedId,
-              onChanged: (value) => setState(() => _selectedId = value),
-              child: ListView.separated(
-                shrinkWrap: true,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: options.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 4),
-                itemBuilder: (context, index) {
-                  final format = options[index];
-                  return _FormatRow(
-                    format: format,
-                    selected: format.id == _selectedId,
-                    onTap: () => setState(() => _selectedId = format.id),
-                  );
-                },
-              ),
-            ),
+            child: options.isEmpty
+                ? StateView.empty(
+                    title: l10n.noFormats,
+                    icon: Icons.video_file_outlined,
+                  )
+                : RadioGroup<String>(
+                    groupValue: _selectedId,
+                    onChanged: (value) => setState(() => _selectedId = value),
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      itemCount: options.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 4),
+                      itemBuilder: (context, index) {
+                        final format = options[index];
+                        return _FormatRow(
+                          format: format,
+                          selected: format.id == _selectedId,
+                          onTap: () => setState(() => _selectedId = format.id),
+                        );
+                      },
+                    ),
+                  ),
           ),
           if (_selected?.isVideoOnly == true) ...[
             const SizedBox(height: 4),

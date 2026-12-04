@@ -8,6 +8,7 @@ import '../../../../core/router.dart';
 import '../../../../core/format.dart';
 import '../../../../core/l10n.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../shared/state_view.dart';
 import '../../../../shared/video_thumbnail.dart';
 import '../../application/download_controller.dart';
 import '../../data/video_info.dart';
@@ -34,7 +35,7 @@ class PlaylistPickerRoute extends StatelessWidget {
     final wide = MediaQuery.sizeOf(context).width >= AppTokens.wideBreakpoint;
     if (wide) {
       return Align(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerEnd,
         child: LayoutBuilder(
           builder: (context, constraints) => SizedBox(
             width: AppTokens.sideSheetMaxWidth,
@@ -44,8 +45,8 @@ class PlaylistPickerRoute extends StatelessWidget {
                   .colorScheme
                   .surfaceContainerLow,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.horizontal(
-                  left: Radius.circular(AppTokens.sideSheetRadius),
+                borderRadius: BorderRadiusDirectional.horizontal(
+                  start: Radius.circular(AppTokens.sideSheetRadius),
                 ),
               ),
               insetPadding: EdgeInsets.zero,
@@ -148,6 +149,15 @@ class _PlaylistPickerViewState extends State<_PlaylistPickerView> {
     final l10n = l10nOf(context);
     final entries = _entries;
     final allSelected = _selected.length == entries.length;
+
+    if (entries.isEmpty) {
+      return SafeArea(
+        child: StateView.error(
+          title: l10n.noPlaylistEntries,
+          icon: Icons.playlist_remove,
+        ),
+      );
+    }
 
     return SafeArea(
       child: Column(

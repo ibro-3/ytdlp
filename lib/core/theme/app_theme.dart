@@ -9,12 +9,17 @@ abstract final class AppTheme {
     required Brightness brightness,
     required ColorScheme? dynamicScheme,
     required bool dynamicColor,
+    // M3 contrast level for the seeded scheme: ContrastLevel.standard (0.0),
+    // .medium (0.5) or .high (1.0). Ignored when an explicit dynamic
+    // `colorScheme` is supplied (it is used directly; nothing regenerates it).
+    double contrastLevel = 0.0,
   }) {
     final scheme = dynamicColor && dynamicScheme != null
         ? dynamicScheme
         : ColorScheme.fromSeed(
             seedColor: AppTokens.seedColor,
             brightness: brightness,
+            contrastLevel: contrastLevel,
           );
 
     // Match the type scale to the platform the app is actually running on

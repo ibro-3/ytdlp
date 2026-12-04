@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/fdroid.dart';
 import '../../../core/l10n.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/connected_button_group.dart';
@@ -874,6 +875,7 @@ class OptionsScreen extends ConsumerWidget {
             subtitle: Text(l10n.customChannelHint),
             trailing: IconButton(
               icon: const Icon(Icons.add),
+              tooltip: l10n.addChannel,
               onPressed: () => _showChannelEditor(context, ref),
             ),
           ),
@@ -915,22 +917,24 @@ class OptionsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-          toggle(
-            title: l10n.autoUpdate,
-            value: updating.autoUpdate,
-            onChanged: (v) => notifier.update(
-              (s) => s.copyWith(updating: s.updating.copyWith(autoUpdate: v)),
-            ),
-          ),
-          toggle(
-            title: l10n.updateWhileDownloading,
-            value: updating.updateWhileDownloading,
-            onChanged: (v) => notifier.update(
-              (s) => s.copyWith(
-                updating: s.updating.copyWith(updateWhileDownloading: v),
+          if (!kFdroid) ...[
+            toggle(
+              title: l10n.autoUpdate,
+              value: updating.autoUpdate,
+              onChanged: (v) => notifier.update(
+                (s) => s.copyWith(updating: s.updating.copyWith(autoUpdate: v)),
               ),
             ),
-          ),
+            toggle(
+              title: l10n.updateWhileDownloading,
+              value: updating.updateWhileDownloading,
+              onChanged: (v) => notifier.update(
+                (s) => s.copyWith(
+                  updating: s.updating.copyWith(updateWhileDownloading: v),
+                ),
+              ),
+            ),
+          ],
           toggle(
             title: l10n.includePrerelease,
             value: updating.includePrerelease,
@@ -1040,24 +1044,24 @@ void _showCardSections(BuildContext context, WidgetRef ref) {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final key in const [
-              'title',
-              'author',
-              'container',
-              'adjustAudio',
-              'adjustVideo',
-              'templates',
+            for (final entry in [
+              ('title', l10n.downloadTitleField),
+              ('author', l10n.downloadAuthorField),
+              ('container', l10n.downloadContainer),
+              ('adjustAudio', l10n.cardSectionAudio),
+              ('adjustVideo', l10n.cardSectionVideo),
+              ('templates', l10n.templatesSection),
             ])
               CheckboxListTile(
                 dense: true,
-                title: Text(key),
-                value: sections.isEmpty || sections.contains(key),
+                title: Text(entry.$2),
+                value: sections.isEmpty || sections.contains(entry.$1),
                 onChanged: (value) {
                   final updated = {...sections};
                   if (value ?? false) {
-                    updated.add(key);
+                    updated.add(entry.$1);
                   } else {
-                    updated.remove(key);
+                    updated.remove(entry.$1);
                   }
                   ref
                       .read(settingsProvider.notifier)

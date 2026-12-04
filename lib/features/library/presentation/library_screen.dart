@@ -11,7 +11,6 @@ import '../../../core/router.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../settings/data/app_settings.dart';
-import '../../../shared/connected_button_group.dart';
 import '../../../shared/pane_drag_handle.dart';
 import '../../../shared/spring_in.dart';
 import '../../../shared/video_thumbnail.dart';
@@ -142,129 +141,121 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         ),
         Padding(
           padding: EdgeInsets.fromLTRB(margin, 0, margin, 8),
-          child: Row(
-            children: [
-              Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              // M3 Expressive "contained" search: persistent filled
+              // container, surface container high, rounded shape, leading
+              // search icon, hinted text, optional trailing clear when
+              // populated. Bounded max width so it isn't crammed or stretched.
+              final searchField = ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
                 child: TextField(
                   controller: _search,
                   focusNode: ref.watch(librarySearchFocusProvider),
+                  textInputAction: TextInputAction.search,
                   onChanged: (_) => setState(() {}),
+                  onSubmitted: (_) => FocusScope.of(context).unfocus(),
                   decoration: InputDecoration(
                     labelText: l10n.searchDownloads,
                     prefixIcon: const Icon(Icons.search),
+                    suffixIcon: _search.text.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: const Icon(Icons.clear),
+                            tooltip: l10n.clearSearch,
+                            onPressed: () => setState(() => _search.clear()),
+                          ),
                     filled: true,
+                    fillColor: scheme.surfaceContainerHigh,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+                      borderRadius: AppTokens.radiusFull,
                       borderSide: BorderSide.none,
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              // M3 menu: baseline 4dp corners, 48dp items, 24dp icons. The
-              // trigger is icon-only; each item keeps a semantic label so the
-              // icon is not the only cue for screen readers.
-              PopupMenuButton<_SortBy>(
-                icon: const Icon(Icons.sort),
-                tooltip: l10n.sortDownloads,
-                initialValue: _sort,
-                onSelected: (value) => setState(() => _sort = value),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(AppTokens.radiusSm),
+              );
+
+              // Sorting in its own dropdown (filters are reverted to buttons
+              // below the search bar). Uses MenuAnchor + MenuItemButton(
+              // closeOnActivate: false) so the menu STAYS OPEN after a choice.
+              final sortKeys = {
+                _SortBy.date: l10n.sortDate,
+                _SortBy.name: l10n.sortName,
+                _SortBy.size: l10n.sortSize,
+              };
+              final sortMenu = MenuAnchor(
+                alignmentOffset: const Offset(0, 8),
+                semanticLabel: l10n.sortDownloads,
+                menuChildren: [
+                  _menuSection(l10n.sortDownloads),
+                  for (final entry in sortKeys.entries)
+                    _checkItem(
+                      entry.value,
+                      _sort == entry.key,
+                      _sortIconFor(entry.key),
+                      () => setState(() => _sort = entry.key),
+                    ),
+                  const Divider(),
+                  // Direction split into separate Ascending / Descending.
+                  _checkItem(
+                    l10n.sortAscending,
+                    _sortAscending,
+                    const Icon(Icons.arrow_upward, size: 18),
+                    () => setState(() => _sortAscending = true),
+                  ),
+                  _checkItem(
+                    l10n.sortDescending,
+                    !_sortAscending,
+                    const Icon(Icons.arrow_downward, size: 18),
+                    () => setState(() => _sortAscending = false),
+                  ),
+                ],
+                builder: (context, controller, child) => IconButton.filledTonal(
+                  tooltip: l10n.sortDownloads,
+                  icon: const Icon(Icons.sort),
+                  onPressed: () => controller.isOpen
+                      ? controller.close()
+                      : controller.open(),
                 ),
-                color: scheme.surfaceContainer,
-                itemBuilder: (context) => [
-                  PopupMenuItem(
-                    value: _SortBy.date,
-                    child: _sortIcon(
-                      Icons.calendar_today_outlined,
-                      l10n.sortDate,
-                      selected: _sort == _SortBy.date,
-                    ),
+              );
+
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(child: searchField),
+                      const SizedBox(width: 8),
+                      sortMenu,
+                    ],
                   ),
-                  PopupMenuItem(
-                    value: _SortBy.name,
-                    child: _sortIcon(
-                      Icons.sort_by_alpha,
-                      l10n.sortName,
-                      selected: _sort == _SortBy.name,
-                    ),
-                  ),
-                  PopupMenuItem(
-                    value: _SortBy.size,
-                    child: _sortIcon(
-                      Icons.storage_outlined,
-                      l10n.sortSize,
-                      selected: _sort == _SortBy.size,
+                  const SizedBox(height: 8),
+                  // Filters reverted to buttons (chips) below the search bar.
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        for (final entry in [
+                          ('all', l10n.filterAll),
+                          ('video', l10n.filterVideo),
+                          ('audio', l10n.filterAudio),
+                        ])
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 8),
+                            child: FilterChip(
+                              label: Text(entry.$2),
+                              selected: _filter == entry.$1,
+                              onSelected: (_) =>
+                                  setState(() => _filter = entry.$1),
+                              showCheckmark: false,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ],
-              ),
-              // Direction is a separate 48dp toggle icon button; its icon
-              // changes with the direction and its tooltip names the action.
-              IconButton.filledTonal(
-                tooltip: _sortAscending
-                    ? l10n.sortAscending
-                    : l10n.sortDescending,
-                icon: Icon(
-                  _sortAscending ? Icons.arrow_upward : Icons.arrow_downward,
-                ),
-                onPressed: () =>
-                    setState(() => _sortAscending = !_sortAscending),
-              ),
-              const SizedBox(width: 8),
-              // Library layout variants (M3 Expressive): the same connected
-              // group used by the download screen's quality picker, with the
-              // published 2dp gap and round→square selection morph.
-              // Icon-only below wide to avoid toolbar overflow.
-              ConnectedButtonGroup<int>(
-                options: [
-                  (0, wide ? l10n.libraryLayoutList : ''),
-                  (1, wide ? l10n.libraryLayoutGrid : ''),
-                  (2, wide ? l10n.libraryLayoutCompact : ''),
-                ],
-                icons: const [
-                  Icons.view_list,
-                  Icons.grid_view,
-                  Icons.view_agenda,
-                ],
-                showTooltips: true,
-                selected: settings.libraryLayout,
-                onChanged: (value) => unawaited(
-                  ref
-                      .read(settingsProvider.notifier)
-                      .update((s) => s.copyWith(libraryLayout: value)),
-                ),
-              ),
-            ],
-          ),
-        ),
-        // Filter chips (All/Video/Audio). From M3 (buttons.md): 32dp height,
-        // CornerFull, label medium. "My design decision (not in M3)": filter
-        // is applied to the visible list before sort.
-        Padding(
-          padding: EdgeInsets.fromLTRB(margin, 0, margin, 8),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final option in [
-                  ('all', l10n.filterAll),
-                  ('video', l10n.filterVideo),
-                  ('audio', l10n.filterAudio),
-                ])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: FilterChip(
-                      label: Text(option.$2),
-                      selected: _filter == option.$1,
-                      onSelected: (selected) =>
-                          setState(() => _filter = option.$1),
-                      showCheckmark: false,
-                    ),
-                  ),
-              ],
-            ),
+              );
+            },
           ),
         ),
         Expanded(
@@ -373,23 +364,6 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
   /// Icon-only M3 menu item: 48dp target, 24dp icon. [label] is exposed to
   /// assistive technology but is intentionally not painted in the menu.
-  Widget _sortIcon(IconData icon, String label, {required bool selected}) {
-    final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      button: true,
-      label: label,
-      selected: selected,
-      child: SizedBox(
-        width: 48,
-        height: 48,
-        child: Icon(
-          icon,
-          size: 24,
-          color: selected ? scheme.primary : scheme.onSurfaceVariant,
-        ),
-      ),
-    );
-  }
 
   Widget _list(
     List<DownloadTask> visible,
@@ -550,6 +524,32 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     DownloadTask task,
     String action,
   ) => LibraryActions.handle(context, ref, task, action);
+
+  Widget _menuSection(String title) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+    child: Text(title, style: Theme.of(context).textTheme.labelLarge),
+  );
+
+  Widget _checkItem(
+    String label,
+    bool selected,
+    Widget? leading,
+    VoidCallback onPressed,
+  ) {
+    return MenuItemButton(
+      closeOnActivate: false,
+      leadingIcon: leading,
+      trailingIcon: selected ? const Icon(Icons.check, size: 18) : null,
+      onPressed: onPressed,
+      child: Text(label),
+    );
+  }
+
+  Icon _sortIconFor(_SortBy key) => Icon(switch (key) {
+    _SortBy.date => Icons.calendar_today_outlined,
+    _SortBy.name => Icons.sort_by_alpha,
+    _SortBy.size => Icons.storage_outlined,
+  }, size: 18);
 }
 
 class LibraryDetailsView extends StatelessWidget {

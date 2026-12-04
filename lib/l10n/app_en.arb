@@ -744,5 +744,49 @@
   "railModeExpanded": "Always expanded",
   "sideSheetPickerSetting": "Side-sheet format picker on wide windows",
   "toggleNavigationRail": "Show or hide navigation labels",
-  "resetPaneWidth": "Reset pane width"
+  "resetPaneWidth": "Reset pane width",
+  "searching": "Searching…",
+  "sourceInterval": "Repeat every (N)",
+  "sourceWeekdays": "Days of week",
+  "sourceDayOfMonth": "Day of month (0 = any)",
+  "sourceMaxRuns": "Maximum runs (0 = unlimited)",
+  "deleteSource": "Delete source",
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "weekdaySat": "Sat",
+  "weekdaySun": "Sun",
+  "cardSectionAudio": "Audio options",
+  "cardSectionVideo": "Video options",
+  "cookiesEmpty": "Paste cookie content first",
+  "updateCheckFailed": "Could not check for updates",
+  "filesClearFailed": "Could not delete {count} file(s)",
+  "@filesClearFailed": {
+    "description": "Reported when one or more temporary files could not be deleted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareInspectFailed": "Could not load details for this link",
+  "copy": "Copy",
+  "increaseFontSize": "Increase text size",
+  "decreaseFontSize": "Decrease text size",
+  "clearSchedule": "Clear schedule",
+  "clearLogs": "Clear logs",
+  "clearLogsBody": "All download logs will be deleted. This cannot be undone.",
+  "noFormats": "No formats available",
+  "noPlaylistEntries": "No playable entries in this playlist",
+  "loadFailed": "Could not load",
+  "confirmDelete": "Delete this item?",
+  "recentCompletions": "Recently completed",
+  "contrastLevel": "Contrast",
+  "contrastStandard": "Standard",
+  "contrastMedium": "Medium",
+  "contrastHigh": "High",
+  "clearSearch": "Clear search",
+  "filtersLabel": "Filter"
 }

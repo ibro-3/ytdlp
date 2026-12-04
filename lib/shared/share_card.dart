@@ -26,20 +26,33 @@ Future<void> showShareCard(
   final controller = ref.read(downloadControllerProvider.notifier);
   final settings = ref.read(settingsProvider);
 
-  // Validate before showing the card.
+  // Validate before showing the card. Surface the reason instead of silently
+  // dropping a share intent.
   final invalid = UrlValidation.validate(url, l10n: l10n);
-  if (invalid != null) return;
+  if (invalid != null) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(invalid)));
+    }
+    return;
+  }
 
-  // Inspect for title/thumbnail (best effort).
+  // Inspect for title/thumbnail (best effort). The card still opens with the
+  // raw URL, but the user is told why no metadata is available.
   VideoInfo? info;
+  var inspectFailed = false;
   try {
     await controller.inspect(url, playlist: false);
     info = ref.read(downloadControllerProvider).inspected;
   } on Object {
-    // If inspection fails, still show the card with the raw URL.
+    inspectFailed = true;
   }
 
   if (!context.mounted) return;
+  if (inspectFailed) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(l10n.shareInspectFailed)));
+  }
 
   final title = info?.title ?? url;
   final thumbnailUrl = info?.thumbnailUrl;

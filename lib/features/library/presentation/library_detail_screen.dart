@@ -37,7 +37,7 @@ class LibraryDetailScreen extends ConsumerWidget {
     final wide = MediaQuery.sizeOf(context).width >= AppTokens.wideBreakpoint;
     if (wide) {
       return Align(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerEnd,
         child: LayoutBuilder(
           builder: (context, constraints) => SizedBox(
             width: AppTokens.sideSheetMaxWidth,
@@ -48,8 +48,8 @@ class LibraryDetailScreen extends ConsumerWidget {
                   .colorScheme
                   .surfaceContainerLow,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.horizontal(
-                  left: Radius.circular(AppTokens.sideSheetRadius),
+                borderRadius: BorderRadiusDirectional.horizontal(
+                  start: Radius.circular(AppTokens.sideSheetRadius),
                 ),
               ),
               child: view,

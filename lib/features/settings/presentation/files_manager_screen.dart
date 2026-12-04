@@ -8,6 +8,8 @@ import 'package:path_provider/path_provider.dart';
 import '../../../core/l10n.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../shared/spring_in.dart';
+import '../../../shared/state_view.dart';
+import '../../../shared/confirm.dart';
 import '../../settings/application/settings_controller.dart';
 
 /// A directory or file group shown in the files manager.
@@ -106,14 +108,22 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
 
   Future<void> _clear(List<File> files) async {
     setState(() => _clearing = true);
+    var failed = 0;
     for (final file in files) {
       try {
         if (await file.exists()) await file.delete();
       } on Object {
-        // Ignore locked/missing files.
+        // Locked or inaccessible files remain on disk; report them below.
+        failed++;
       }
     }
+    if (!mounted) return;
     setState(() => _clearing = false);
+    if (failed > 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10nOf(context).filesClearFailed(failed))),
+      );
+    }
   }
 
   @override
@@ -130,27 +140,19 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
       body: FutureBuilder<List<_FileEntry>>(
         future: _collectEntries(),
         builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return StateView.error(
+              title: l10nOf(context).loadFailed,
+              icon: Icons.error_outline,
+            );
+          }
           final entries = snapshot.data ?? [];
           return Stack(
             children: [
               if (entries.isEmpty && snapshot.hasData)
-                Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.folder_off_outlined,
-                        size: 48,
-                        color: scheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        l10n.noFilesToClean,
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: scheme.onSurfaceVariant),
-                      ),
-                    ],
-                  ),
+                StateView.empty(
+                  title: l10n.noFilesToClean,
+                  icon: Icons.folder_off_outlined,
                 )
               else
                 ListView.separated(
@@ -192,6 +194,16 @@ class _FilesManagerScreenState extends ConsumerState<FilesManagerScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
+          final confirmed = await showConfirmDialog(
+            context,
+            title: l10n.clearAllCaches,
+            message: l10nOf(context).confirmDelete,
+            confirmLabel: l10n.clear,
+            cancelLabel: l10n.cancel,
+            destructive: true,
+            icon: Icons.delete_sweep_outlined,
+          );
+          if (!confirmed || !mounted) return;
           final entries = await _collectEntries();
           await _clear(entries.expand((e) => e.files).toList());
           if (mounted) setState(() {});

@@ -1,9 +1,12 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../shared/confirm.dart';
 import '../../../shared/connected_button_group.dart';
+import '../../../shared/state_view.dart';
 import '../../settings/application/settings_controller.dart';
 import '../application/observe_sources_controller.dart';
 import '../data/download_config.dart';
@@ -34,28 +37,11 @@ class ObserveSourcesScreen extends ConsumerWidget {
         ],
       ),
       body: sources.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppTokens.wideMargin),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.auto_mode, size: 48, color: scheme.primary),
-                    const SizedBox(height: 16),
-                    Text(
-                      l10n.noSources,
-                      style: theme.titleMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 8),
-                    FilledButton.icon(
-                      onPressed: () => _edit(context, ref),
-                      icon: const Icon(Icons.add),
-                      label: Text(l10n.newSource),
-                    ),
-                  ],
-                ),
-              ),
+          ? StateView.empty(
+              title: l10n.noSources,
+              icon: Icons.auto_mode,
+              actionLabel: l10n.newSource,
+              onAction: () => _edit(context, ref),
             )
           : ListView.separated(
               padding: const EdgeInsets.all(AppTokens.compactMargin),
@@ -165,8 +151,20 @@ class ObserveSourcesScreen extends ConsumerWidget {
                               child: Text(l10n.editTemplate),
                             ),
                             TextButton(
-                              onPressed: () => controller.delete(source.id),
-                              child: Text(l10n.deleteCookie),
+                              onPressed: () async {
+                                final confirmed = await showConfirmDialog(
+                                  context,
+                                  title: l10n.deleteSource,
+                                  message: l10n.confirmDelete,
+                                  confirmLabel: l10n.delete,
+                                  cancelLabel: l10n.cancel,
+                                  destructive: true,
+                                );
+                                if (confirmed) {
+                                  await controller.delete(source.id);
+                                }
+                              },
+                              child: Text(l10n.deleteSource),
                             ),
                           ],
                         ),
@@ -188,8 +186,26 @@ class ObserveSourcesScreen extends ConsumerWidget {
     final urlController = TextEditingController(text: source?.url ?? '');
     final nameController = TextEditingController(text: source?.name ?? '');
     final timeController = TextEditingController(text: source?.timeOfDay ?? '');
+    final intervalController = TextEditingController(
+      text: '${source?.interval ?? 6}',
+    );
+    final dayOfMonthController = TextEditingController(
+      text: '${source?.dayOfMonth ?? 0}',
+    );
+    final maxRunsController = TextEditingController(
+      text: '${source?.maxRuns ?? 0}',
+    );
+    final weekdayLabels = [
+      l10n.weekdayMon,
+      l10n.weekdayTue,
+      l10n.weekdayWed,
+      l10n.weekdayThu,
+      l10n.weekdayFri,
+      l10n.weekdaySat,
+      l10n.weekdaySun,
+    ];
     var unit = source?.unit ?? 'hours';
-    var interval = source?.interval ?? 6;
+    Set<int> weekdays = source?.weekdays.toSet() ?? <int>{};
     var getNewOnly = source?.getNewOnly ?? true;
     var sync = source?.syncWithSource ?? false;
     var retry = source?.retryMissing ?? false;
@@ -229,6 +245,59 @@ class ObserveSourcesScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 12),
                 TextField(
+                  controller: intervalController,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: InputDecoration(
+                    labelText: l10n.sourceInterval,
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  l10n.sourceWeekdays,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (var day = 1; day <= 7; day++)
+                      FilterChip(
+                        label: Text(weekdayLabels[day - 1]),
+                        selected: weekdays.contains(day),
+                        onSelected: (selected) => setState(() {
+                          if (selected) {
+                            weekdays.add(day);
+                          } else {
+                            weekdays.remove(day);
+                          }
+                        }),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: dayOfMonthController,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: InputDecoration(
+                    labelText: l10n.sourceDayOfMonth,
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: maxRunsController,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  decoration: InputDecoration(
+                    labelText: l10n.sourceMaxRuns,
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
                   controller: timeController,
                   decoration: InputDecoration(
                     labelText: l10n.windowStart,
@@ -264,10 +333,7 @@ class ObserveSourcesScreen extends ConsumerWidget {
               child: Text(l10n.cancel),
             ),
             FilledButton(
-              onPressed: () {
-                interval = interval < 1 ? 1 : interval;
-                Navigator.of(context).pop(true);
-              },
+              onPressed: () => Navigator.of(context).pop(true),
               child: Text(l10n.save),
             ),
           ],
@@ -275,6 +341,9 @@ class ObserveSourcesScreen extends ConsumerWidget {
       ),
     );
     if (saved != true || !context.mounted) return;
+    final interval = int.tryParse(intervalController.text.trim()) ?? 6;
+    final dayOfMonth = int.tryParse(dayOfMonthController.text.trim()) ?? 0;
+    final maxRuns = int.tryParse(maxRunsController.text.trim()) ?? 0;
     final controller = ref.read(observeSourcesProvider.notifier);
     final config = DownloadConfig.fromSettings(ref.read(settingsProvider));
     if (source != null) {
@@ -283,7 +352,10 @@ class ObserveSourcesScreen extends ConsumerWidget {
           url: urlController.text.trim(),
           name: nameController.text.trim(),
           unit: unit,
-          interval: interval,
+          interval: interval < 1 ? 1 : interval,
+          weekdays: weekdays.toList(),
+          dayOfMonth: dayOfMonth < 0 || dayOfMonth > 31 ? 0 : dayOfMonth,
+          maxRuns: maxRuns < 0 ? 0 : maxRuns,
           timeOfDay: timeController.text.trim(),
           getNewOnly: getNewOnly,
           syncWithSource: sync,
@@ -297,7 +369,10 @@ class ObserveSourcesScreen extends ConsumerWidget {
       name: nameController.text.trim(),
       config: config,
       unit: unit,
-      interval: interval,
+      interval: interval < 1 ? 1 : interval,
+      weekdays: weekdays.toList(),
+      dayOfMonth: dayOfMonth < 0 || dayOfMonth > 31 ? 0 : dayOfMonth,
+      maxRuns: maxRuns < 0 ? 0 : maxRuns,
       timeOfDay: timeController.text.trim(),
       getNewOnly: getNewOnly,
       syncWithSource: sync,

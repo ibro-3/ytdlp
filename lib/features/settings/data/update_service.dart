@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
+import '../../../core/fdroid.dart';
 import 'app_settings.dart';
 
 /// GitHub release metadata used by the update manager.
@@ -139,6 +140,9 @@ class UpdateService {
   /// Applies the channel with yt-dlp's own updater. yt-dlp resolves the
   /// matching release itself, so no binary has to be fetched by the app.
   Future<String> updateYtDlp(String path, String channel) async {
+    if (kFdroid) {
+      throw StateError('Runtime yt-dlp updates are disabled in F-Droid builds');
+    }
     final args = switch (channel) {
       'nightly' => ['-U', '--update-to', 'nightly@latest'],
       'master' => ['-U', '--update-to', 'master@latest'],
@@ -159,6 +163,11 @@ class UpdateService {
     required String tool,
     required String destination,
   }) async {
+    if (kFdroid) {
+      throw StateError(
+        'Runtime component updates are disabled in F-Droid builds',
+      );
+    }
     final asset = switch (tool) {
       'yt-dlp' =>
         release.assets
@@ -211,6 +220,11 @@ class UpdateService {
 
   /// Checks all components and returns their newest releases keyed by tool.
   Future<Map<String, ReleaseInfo?>> checkAll(AppSettings settings) async {
+    if (kFdroid) {
+      return {
+        for (final tool in ['yt-dlp', 'ffmpeg', 'aria2']) tool: null,
+      };
+    }
     final channel = settings.updating.updateChannel;
     final prerelease = settings.updating.includePrerelease;
     return {

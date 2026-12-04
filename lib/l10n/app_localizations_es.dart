@@ -1439,4 +1439,118 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get resetPaneWidth => 'Restablecer ancho del panel';
+
+  @override
+  String get searching => 'Buscando…';
+
+  @override
+  String get sourceInterval => 'Repetir cada (N)';
+
+  @override
+  String get sourceWeekdays => 'Días de la semana';
+
+  @override
+  String get sourceDayOfMonth => 'Día del mes (0 = cualquiera)';
+
+  @override
+  String get sourceMaxRuns => 'Ejecuciones máximas (0 = ilimitado)';
+
+  @override
+  String get deleteSource => 'Eliminar fuente';
+
+  @override
+  String get weekdayMon => 'Lun';
+
+  @override
+  String get weekdayTue => 'Mar';
+
+  @override
+  String get weekdayWed => 'Mié';
+
+  @override
+  String get weekdayThu => 'Jue';
+
+  @override
+  String get weekdayFri => 'Vie';
+
+  @override
+  String get weekdaySat => 'Sáb';
+
+  @override
+  String get weekdaySun => 'Dom';
+
+  @override
+  String get cardSectionAudio => 'Opciones de audio';
+
+  @override
+  String get cardSectionVideo => 'Opciones de vídeo';
+
+  @override
+  String get cookiesEmpty => 'Pega primero el contenido de las cookies';
+
+  @override
+  String get updateCheckFailed =>
+      'No se pudieron comprobar las actualizaciones';
+
+  @override
+  String filesClearFailed(int count) {
+    return 'No se pudieron eliminar $count archivo(s)';
+  }
+
+  @override
+  String get shareInspectFailed =>
+      'No se pudieron cargar los detalles de este enlace';
+
+  @override
+  String get copy => 'Copiar';
+
+  @override
+  String get increaseFontSize => 'Aumentar tamaño del texto';
+
+  @override
+  String get decreaseFontSize => 'Reducir tamaño del texto';
+
+  @override
+  String get clearSchedule => 'Quitar programación';
+
+  @override
+  String get clearLogs => 'Borrar registros';
+
+  @override
+  String get clearLogsBody =>
+      'Se eliminarán todos los registros de descarga. Esto no se puede deshacer.';
+
+  @override
+  String get noFormats => 'No hay formatos disponibles';
+
+  @override
+  String get noPlaylistEntries =>
+      'No hay elementos reproducibles en esta lista';
+
+  @override
+  String get loadFailed => 'No se pudo cargar';
+
+  @override
+  String get confirmDelete => '¿Eliminar este elemento?';
+
+  @override
+  String get recentCompletions => 'Completados recientemente';
+
+  @override
+  String get contrastLevel => 'Contraste';
+
+  @override
+  String get contrastStandard => 'Estándar';
+
+  @override
+  String get contrastMedium => 'Medio';
+
+  @override
+  String get contrastHigh => 'Alto';
+
+  @override
+  String get clearSearch => 'Borrar búsqueda';
+
+  @override
+  String get filtersLabel => 'Filtrar';
 }

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/format.dart';
 import '../../../../core/l10n.dart';
 import '../../../../core/theme/app_tokens.dart';
+import '../../../../shared/speed_sparkline.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/download_task.dart';
 
@@ -188,6 +189,14 @@ class ActiveDownloadCard extends StatelessWidget {
                   ),
                 ),
               ),
+              if (task.speedSamples.length >= 2) ...[
+                const SizedBox(height: 8),
+                SpeedSparkline(
+                  samples: task.speedSamples,
+                  height: 24,
+                  color: scheme.primary,
+                ),
+              ],
             ],
           ],
         ),
@@ -205,17 +214,19 @@ class ActiveDownloadCard extends StatelessWidget {
           DismissDirection.startToEnd: 0.4,
           DismissDirection.endToStart: 0.4,
         },
+        // Background labels must match the action below: startToEnd deletes,
+        // endToStart retries. Alignment is directional so RTL mirrors it.
         background: _swipeBackground(
-          scheme,
-          l10n.swipeRetry,
-          Icons.refresh,
-          Alignment.centerLeft,
-        ),
-        secondaryBackground: _swipeBackground(
           scheme,
           l10n.swipeDelete,
           Icons.delete,
-          Alignment.centerRight,
+          AlignmentDirectional.centerStart,
+        ),
+        secondaryBackground: _swipeBackground(
+          scheme,
+          l10n.swipeRetry,
+          Icons.refresh,
+          AlignmentDirectional.centerEnd,
         ),
         // Swipe left (endToStart) retries, swipe right (startToEnd) deletes.
         confirmDismiss: (direction) async {
@@ -239,7 +250,7 @@ class ActiveDownloadCard extends StatelessWidget {
     ColorScheme scheme,
     String label,
     IconData icon,
-    Alignment alignment,
+    AlignmentGeometry alignment,
   ) {
     return Container(
       color: scheme.primaryContainer,

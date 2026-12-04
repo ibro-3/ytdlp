@@ -4,9 +4,19 @@ abstract interface class NotificationService {
   /// they follow the active UI locale. Defaults keep unit tests simple.
   Future<void> initialize({String? appName});
 
-  Future<void> notifySuccess(String title, String body, {String? subtitle});
+  Future<void> notifySuccess(
+    String title,
+    String body, {
+    String? subtitle,
+    String? taskId,
+  });
 
-  Future<void> notifyFailure(String title, String body, {String? subtitle});
+  Future<void> notifyFailure(
+    String title,
+    String body, {
+    String? subtitle,
+    String? taskId,
+  });
 }
 
 /// No-op implementation, useful in tests and on platforms without support.
@@ -21,6 +31,7 @@ class NoopNotificationService implements NotificationService {
     String title,
     String body, {
     String? subtitle,
+    String? taskId,
   }) async {}
 
   @override
@@ -28,5 +39,6 @@ class NoopNotificationService implements NotificationService {
     String title,
     String body, {
     String? subtitle,
+    String? taskId,
   }) async {}
 }

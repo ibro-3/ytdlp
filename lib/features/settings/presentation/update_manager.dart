@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/fdroid.dart';
 import '../../../core/l10n.dart';
 import '../../../core/platform.dart';
 import '../../../core/providers.dart';
@@ -22,28 +23,30 @@ import '../../../l10n/app_localizations.dart';
 /// 50% of the window. **My design decision (not in M3):** ffmpeg and aria2c
 /// are relocatable static binaries, so they can be rechecked but not updated
 /// in place; only yt-dlp has a self-update command.
-Future<void> showUpdateManager(BuildContext context, AppSettings settings) =>
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      useSafeArea: true,
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppTokens.bottomSheetRadius),
-        ),
+Future<void> showUpdateManager(BuildContext context, AppSettings settings) {
+  if (kFdroid) return Future.value();
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(AppTokens.bottomSheetRadius),
       ),
-      constraints: const BoxConstraints(maxWidth: AppTokens.sheetMaxWidth),
-      builder: (context) => ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight:
-              MediaQuery.sizeOf(context).height *
-              AppTokens.modalSheetInitialHeightFactor,
-        ),
-        child: UpdateManagerSheet(settings: settings),
+    ),
+    constraints: const BoxConstraints(maxWidth: AppTokens.sheetMaxWidth),
+    builder: (context) => ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight:
+            MediaQuery.sizeOf(context).height *
+            AppTokens.modalSheetInitialHeightFactor,
       ),
-    );
+      child: UpdateManagerSheet(settings: settings),
+    ),
+  );
+}
 
 class _Component {
   const _Component(this.name, this.icon, this.tool);
@@ -120,12 +123,17 @@ class _UpdateManagerSheetState extends ConsumerState<UpdateManagerSheet> {
     final settings = ref.read(settingsProvider);
     final releases = await ref.read(updateServiceProvider).checkAll(settings);
     if (!mounted) return;
+    final l10n = l10nOf(context);
     setState(() {
       _releases
         ..clear()
         ..addAll(releases);
       _checking = false;
     });
+    if (releases.values.every((release) => release == null)) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.updateCheckFailed)));
+    }
   }
 
   Future<void> _loadVersion(_Component component) async {
@@ -527,7 +535,7 @@ class _UpdateManagerSheetState extends ConsumerState<UpdateManagerSheet> {
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
             child: Align(
-              alignment: Alignment.centerRight,
+              alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
                 onPressed: () => Navigator.of(context).pop(),
                 child: Text(l10n.cancel),

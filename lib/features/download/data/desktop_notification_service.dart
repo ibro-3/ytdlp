@@ -38,7 +38,12 @@ class DesktopNotificationService implements NotificationService {
   }
 
   @override
-  Future<void> notifySuccess(String title, String body, {String? subtitle}) {
+  Future<void> notifySuccess(
+    String title,
+    String body, {
+    String? subtitle,
+    String? taskId,
+  }) {
     return _show(
       title: title,
       subtitle: subtitle ?? 'Download complete',
@@ -47,7 +52,12 @@ class DesktopNotificationService implements NotificationService {
   }
 
   @override
-  Future<void> notifyFailure(String title, String body, {String? subtitle}) {
+  Future<void> notifyFailure(
+    String title,
+    String body, {
+    String? subtitle,
+    String? taskId,
+  }) {
     return _show(
       title: title,
       subtitle: subtitle ?? 'Download failed',

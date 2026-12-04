@@ -2695,6 +2695,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset pane width'**
   String get resetPaneWidth;
+
+  /// No description provided for @searching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching…'**
+  String get searching;
+
+  /// No description provided for @sourceInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every (N)'**
+  String get sourceInterval;
+
+  /// No description provided for @sourceWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of week'**
+  String get sourceWeekdays;
+
+  /// No description provided for @sourceDayOfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of month (0 = any)'**
+  String get sourceDayOfMonth;
+
+  /// No description provided for @sourceMaxRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum runs (0 = unlimited)'**
+  String get sourceMaxRuns;
+
+  /// No description provided for @deleteSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete source'**
+  String get deleteSource;
+
+  /// No description provided for @weekdayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get weekdayMon;
+
+  /// No description provided for @weekdayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get weekdayTue;
+
+  /// No description provided for @weekdayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get weekdayWed;
+
+  /// No description provided for @weekdayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get weekdayThu;
+
+  /// No description provided for @weekdayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get weekdayFri;
+
+  /// No description provided for @weekdaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get weekdaySat;
+
+  /// No description provided for @weekdaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get weekdaySun;
+
+  /// No description provided for @cardSectionAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio options'**
+  String get cardSectionAudio;
+
+  /// No description provided for @cardSectionVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video options'**
+  String get cardSectionVideo;
+
+  /// No description provided for @cookiesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste cookie content first'**
+  String get cookiesEmpty;
+
+  /// No description provided for @updateCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check for updates'**
+  String get updateCheckFailed;
+
+  /// Reported when one or more temporary files could not be deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete {count} file(s)'**
+  String filesClearFailed(int count);
+
+  /// No description provided for @shareInspectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load details for this link'**
+  String get shareInspectFailed;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @increaseFontSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase text size'**
+  String get increaseFontSize;
+
+  /// No description provided for @decreaseFontSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease text size'**
+  String get decreaseFontSize;
+
+  /// No description provided for @clearSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear schedule'**
+  String get clearSchedule;
+
+  /// No description provided for @clearLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear logs'**
+  String get clearLogs;
+
+  /// No description provided for @clearLogsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All download logs will be deleted. This cannot be undone.'**
+  String get clearLogsBody;
+
+  /// No description provided for @noFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'No formats available'**
+  String get noFormats;
+
+  /// No description provided for @noPlaylistEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No playable entries in this playlist'**
+  String get noPlaylistEntries;
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load'**
+  String get loadFailed;
+
+  /// No description provided for @confirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this item?'**
+  String get confirmDelete;
+
+  /// No description provided for @recentCompletions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently completed'**
+  String get recentCompletions;
+
+  /// No description provided for @contrastLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Contrast'**
+  String get contrastLevel;
+
+  /// No description provided for @contrastStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get contrastStandard;
+
+  /// No description provided for @contrastMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get contrastMedium;
+
+  /// No description provided for @contrastHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get contrastHigh;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @filtersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filtersLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n.dart';
+import '../../../shared/confirm.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../application/settings_controller.dart';
 import '../data/app_settings.dart';
@@ -62,7 +63,11 @@ class CookiesScreen extends ConsumerWidget {
     );
     if (imported != true || !context.mounted) return;
     final content = contentController.text.trim();
-    if (content.isEmpty) return;
+    if (content.isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.cookiesEmpty)));
+      return;
+    }
     final repo = ref.read(cookieRepositoryProvider);
     await repo.save(
       name: nameController.text.trim().isEmpty
@@ -194,6 +199,15 @@ class CookiesScreen extends ConsumerWidget {
                       tooltip: l10n.deleteCookie,
                       icon: const Icon(Icons.delete_outline),
                       onPressed: () async {
+                        final confirmed = await showConfirmDialog(
+                          context,
+                          title: l10n.deleteCookie,
+                          message: l10n.confirmDelete,
+                          confirmLabel: l10n.delete,
+                          cancelLabel: l10n.cancel,
+                          destructive: true,
+                        );
+                        if (!confirmed) return;
                         await repo.delete(profile);
                         await ref
                             .read(settingsProvider.notifier)

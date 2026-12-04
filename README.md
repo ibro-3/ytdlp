@@ -8,7 +8,8 @@ yt-dlp, built with Material 3 Expressive design.
 ```bash
 flutter pub get
 ./tool/setup_binaries.sh   # downloads yt-dlp, ffmpeg and aria2c; needs curl
-flutter run -d linux       # or: flutter run -d <android-device>
+flutter run -d linux
+flutter run -d <android-device> --flavor full
 ```
 
 `setup_binaries.sh` fetches the desktop engine into `bin/`: a standalone
@@ -267,9 +268,17 @@ application ID `com.ibro3.snarf`.
 ```bash
 ./tool/check.sh                       # all format/analyze/test/codegen/build gates
 ./tool/package_linux.sh               # dist/snarf-<version>-linux-x64.tar.gz
-flutter build apk --release --split-per-abi \
+flutter build apk --release --split-per-abi --flavor full \
   --target-platform android-arm64,android-x64
 ```
+
+For F-Droid, use the `fdroid` flavor and disable runtime updates:
+
+```bash
+flutter build apk --release --flavor fdroid --dart-define=FDROID=true
+```
+
+See [`FDROID.md`](FDROID.md) for metadata, licensing, and reproducibility checks.
 
 Release builds use the Android debug key for sideloading. For Play uploads,
 copy `android/key.properties.example` to `android/key.properties`, fill in your

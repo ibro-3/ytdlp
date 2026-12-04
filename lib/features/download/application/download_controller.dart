@@ -6,11 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../core/fdroid.dart';
 import '../../../core/platform.dart';
 import '../../../core/providers.dart';
 import '../../../core/url_validation.dart';
 import '../../settings/application/settings_controller.dart';
 import '../../settings/data/app_settings.dart';
+import '../data/android_notification_service.dart';
 import '../data/binary_resolver.dart';
 import '../data/download_config.dart';
 import '../data/download_task.dart';
@@ -61,6 +63,10 @@ class DownloadController extends Notifier<DownloadState> {
 
   @override
   DownloadState build() {
+    final notifications = ref.read(notificationServiceProvider);
+    if (notifications is AndroidNotificationService) {
+      notifications.onRetry = (taskId) => retry(taskId);
+    }
     _loading = _load();
     ref.onDispose(() {
       for (final timer in _scheduleTimers.values) {
@@ -674,7 +680,7 @@ class DownloadController extends Notifier<DownloadState> {
         downloadArchive: settings.behavior.duplicateMode == 'archive'
             ? settings.behavior.archivePath
             : '',
-        updateYtDlp: settings.updating.updateWhileDownloading,
+        updateYtDlp: !kFdroid && settings.updating.updateWhileDownloading,
         logDownloads: settings.behavior.logDownloads && !config.incognito,
       );
       final resolvedRequest = request.copyWith(
@@ -704,7 +710,7 @@ class DownloadController extends Notifier<DownloadState> {
               errorMessage: null,
             ),
           );
-          await _notifySuccess(task.title, filePath);
+          await _notifySuccess(task.title, filePath, taskId: task.id);
         } else {
           _patch(
             task.id,
@@ -714,6 +720,7 @@ class DownloadController extends Notifier<DownloadState> {
               totalBytes: event.totalBytes,
               speedText: event.speedText,
               etaSeconds: event.etaSeconds,
+              speedSamples: _appendSpeed(item.speedSamples, event.speedText),
             ),
           );
           unawaited(
@@ -777,7 +784,7 @@ class DownloadController extends Notifier<DownloadState> {
       (item) =>
           item.copyWith(status: DownloadStatus.failed, errorMessage: message),
     );
-    await _notifyFailure(task.title, message);
+    await _notifyFailure(task.title, message, taskId: task.id);
   }
 
   Future<void> _retryLater(String id, Duration delay) async {
@@ -1016,7 +1023,11 @@ class DownloadController extends Notifier<DownloadState> {
     return null;
   }
 
-  Future<void> _notifySuccess(String title, String filePath) async {
+  Future<void> _notifySuccess(
+    String title,
+    String filePath, {
+    String? taskId,
+  }) async {
     if (!ref.read(settingsProvider).notifications) return;
     final l10n = ref.read(appLocalizationsProvider);
     await ref
@@ -1025,10 +1036,15 @@ class DownloadController extends Notifier<DownloadState> {
           title,
           l10n.savedTo(filePath.split(RegExp(r'[\\/]')).last),
           subtitle: l10n.downloadCompleteNotification,
+          taskId: taskId,
         );
   }
 
-  Future<void> _notifyFailure(String title, String message) async {
+  Future<void> _notifyFailure(
+    String title,
+    String message, {
+    String? taskId,
+  }) async {
     if (!ref.read(settingsProvider).notifications) return;
     await ref
         .read(notificationServiceProvider)
@@ -1038,6 +1054,7 @@ class DownloadController extends Notifier<DownloadState> {
           subtitle: ref
               .read(appLocalizationsProvider)
               .downloadFailedNotification,
+          taskId: taskId,
         );
   }
 
@@ -1056,5 +1073,17 @@ class DownloadController extends Notifier<DownloadState> {
 
   String _safeFileName(String title) {
     return title.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_');
+  }
+
+  /// Appends a numeric bytes/sec sample, ignoring non-numeric values, keeping
+  /// only the most recent [_maxSpeedSamples] points for the trend sparkline.
+  List<double> _appendSpeed(List<double> samples, String? speedText) {
+    final value = speedText == null ? null : double.tryParse(speedText.trim());
+    if (value == null) return samples;
+    const maxSamples = 60;
+    final next = [...samples, value];
+    return next.length <= maxSamples
+        ? next
+        : next.sublist(next.length - maxSamples);
   }
 }

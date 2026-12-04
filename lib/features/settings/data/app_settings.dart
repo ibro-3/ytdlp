@@ -183,6 +183,7 @@ abstract class AppSettings with _$AppSettings {
     @Default(false) bool useAria2c,
     @Default('') String outputDirectory,
     @Default('system') String themeMode,
+    @Default('standard') String contrastLevel,
 
     /// UI language code, or 'system' to follow the platform locale.
     @Default('system') String locale,

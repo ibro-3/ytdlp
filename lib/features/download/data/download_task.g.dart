@@ -26,6 +26,11 @@ _DownloadTask _$DownloadTaskFromJson(Map<String, dynamic> json) =>
       bytesDownloaded: (json['bytesDownloaded'] as num?)?.toInt(),
       totalBytes: (json['totalBytes'] as num?)?.toInt(),
       speedText: json['speedText'] as String?,
+      speedSamples:
+          (json['speedSamples'] as List<dynamic>?)
+              ?.map((e) => (e as num).toDouble())
+              .toList() ??
+          const <double>[],
       etaSeconds: (json['etaSeconds'] as num?)?.toDouble(),
       filePath: json['filePath'] as String?,
       errorMessage: json['errorMessage'] as String?,
@@ -61,6 +66,7 @@ Map<String, dynamic> _$DownloadTaskToJson(_DownloadTask instance) =>
       'bytesDownloaded': instance.bytesDownloaded,
       'totalBytes': instance.totalBytes,
       'speedText': instance.speedText,
+      'speedSamples': instance.speedSamples,
       'etaSeconds': instance.etaSeconds,
       'filePath': instance.filePath,
       'errorMessage': instance.errorMessage,

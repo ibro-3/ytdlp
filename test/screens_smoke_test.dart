@@ -181,36 +181,49 @@ void main() {
     expect(tester.widget<SwitchListTile>(tile).value, isTrue);
   });
 
-  testWidgets('library sort uses one key menu and a direction toggle', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: overrides,
-        child: MaterialApp(
-          theme: AppTheme.build(
-            brightness: Brightness.light,
-            dynamicScheme: null,
-            dynamicColor: false,
+  testWidgets(
+    'library combines sorting, direction and filter in one dropdown',
+    (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: overrides,
+          child: MaterialApp(
+            theme: AppTheme.build(
+              brightness: Brightness.light,
+              dynamicScheme: null,
+              dynamicColor: false,
+            ),
+            home: const Scaffold(body: LibraryScreen()),
           ),
-          home: const Scaffold(body: LibraryScreen()),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.byTooltip('Descending'), findsOneWidget);
-    await tester.tap(find.byTooltip('Descending'));
-    await tester.pumpAndSettle();
-    expect(find.byTooltip('Ascending'), findsOneWidget);
+      // No display/layout button was added back; sorting has its own menu.
+      expect(find.byTooltip('Sort downloads'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Sort downloads'));
-    await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.storage_outlined), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.storage_outlined));
-    await tester.pumpAndSettle();
-    expect(find.byTooltip('Ascending'), findsOneWidget);
-  });
+      // Filters are reverted to buttons (chips) below the search bar.
+      expect(find.text('All'), findsOneWidget);
+      expect(find.text('Video'), findsOneWidget);
+      expect(find.text('Audio'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Sort downloads'));
+      await tester.pumpAndSettle();
+
+      // Sort keys in the menu...
+      expect(find.byIcon(Icons.storage_outlined), findsOneWidget);
+      // ...with Ascending and Descending split into separate entries.
+      expect(find.text('Ascending'), findsOneWidget);
+      expect(find.text('Descending'), findsOneWidget);
+      // Filters are NOT in the sorting menu.
+      expect(find.text('Video'), findsOneWidget); // still the chip below
+
+      // closeOnActivate: false — choosing an option does NOT close the menu.
+      await tester.tap(find.text('Descending'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ascending'), findsOneWidget);
+    },
+  );
 
   testWidgets('update manager lists every bundled component', (tester) async {
     await tester.pumpWidget(

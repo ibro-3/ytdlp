@@ -103,6 +103,9 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setDynamicColor(bool enabled) =>
       update((settings) => settings.copyWith(dynamicColor: enabled));
 
+  Future<void> setContrastLevel(String level) =>
+      update((settings) => settings.copyWith(contrastLevel: level));
+
   /// Persisted pane resizing (M3, layout.md: remember the person's width).
   Future<void> setSupportingPaneWidth(double? width) =>
       update((settings) => settings.copyWith(supportingPaneWidth: width));

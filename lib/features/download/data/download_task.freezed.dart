@@ -17,7 +17,9 @@ T _$identity<T>(T value) => value;
 mixin _$DownloadTask {
 
  String get id; String get url; String get title; String get formatId; String? get formatLabel; String? get formatExtension; String? get formatTier; DownloadStatus get status; DateTime get createdAt; double get progress; String? get thumbnailUrl; String? get playlistId; String? get playlistTitle; int? get playlistIndex;/// Number of automatic retry attempts already made.
- int get attempt; int? get bytesDownloaded; int? get totalBytes; String? get speedText; double? get etaSeconds; String? get filePath; String? get errorMessage;/// Extra yt-dlp arguments from the format picker (Phase 1).
+ int get attempt; int? get bytesDownloaded; int? get totalBytes; String? get speedText;/// Recent download speed samples in bytes/second for a trend sparkline.
+/// Capped at 60 samples.
+ List<double> get speedSamples; double? get etaSeconds; String? get filePath; String? get errorMessage;/// Extra yt-dlp arguments from the format picker (Phase 1).
  String get extraArgs;/// Scheduled start time (Phase 1 - scheduling feature).
  DateTime? get scheduledAt;/// Filename template override (Phase 1 - filename template feature).
  String get filenameTemplate;/// Full per-download configuration snapshot. Null for legacy tasks.
@@ -37,20 +39,20 @@ $DownloadTaskCopyWith<DownloadTask> get copyWith => _$DownloadTaskCopyWithImpl<D
 @override
 bool operator ==(Object other) {
   final _this = this as DownloadTask;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DownloadTask&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.formatId, _this.formatId) || other.formatId == _this.formatId)&&(identical(other.formatLabel, _this.formatLabel) || other.formatLabel == _this.formatLabel)&&(identical(other.formatExtension, _this.formatExtension) || other.formatExtension == _this.formatExtension)&&(identical(other.formatTier, _this.formatTier) || other.formatTier == _this.formatTier)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.thumbnailUrl, _this.thumbnailUrl) || other.thumbnailUrl == _this.thumbnailUrl)&&(identical(other.playlistId, _this.playlistId) || other.playlistId == _this.playlistId)&&(identical(other.playlistTitle, _this.playlistTitle) || other.playlistTitle == _this.playlistTitle)&&(identical(other.playlistIndex, _this.playlistIndex) || other.playlistIndex == _this.playlistIndex)&&(identical(other.attempt, _this.attempt) || other.attempt == _this.attempt)&&(identical(other.bytesDownloaded, _this.bytesDownloaded) || other.bytesDownloaded == _this.bytesDownloaded)&&(identical(other.totalBytes, _this.totalBytes) || other.totalBytes == _this.totalBytes)&&(identical(other.speedText, _this.speedText) || other.speedText == _this.speedText)&&(identical(other.etaSeconds, _this.etaSeconds) || other.etaSeconds == _this.etaSeconds)&&(identical(other.filePath, _this.filePath) || other.filePath == _this.filePath)&&(identical(other.errorMessage, _this.errorMessage) || other.errorMessage == _this.errorMessage)&&(identical(other.extraArgs, _this.extraArgs) || other.extraArgs == _this.extraArgs)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt)&&(identical(other.filenameTemplate, _this.filenameTemplate) || other.filenameTemplate == _this.filenameTemplate)&&(identical(other.config, _this.config) || other.config == _this.config)&&(identical(other.saved, _this.saved) || other.saved == _this.saved)&&(identical(other.companionTaskId, _this.companionTaskId) || other.companionTaskId == _this.companionTaskId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DownloadTask&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.formatId, _this.formatId) || other.formatId == _this.formatId)&&(identical(other.formatLabel, _this.formatLabel) || other.formatLabel == _this.formatLabel)&&(identical(other.formatExtension, _this.formatExtension) || other.formatExtension == _this.formatExtension)&&(identical(other.formatTier, _this.formatTier) || other.formatTier == _this.formatTier)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.thumbnailUrl, _this.thumbnailUrl) || other.thumbnailUrl == _this.thumbnailUrl)&&(identical(other.playlistId, _this.playlistId) || other.playlistId == _this.playlistId)&&(identical(other.playlistTitle, _this.playlistTitle) || other.playlistTitle == _this.playlistTitle)&&(identical(other.playlistIndex, _this.playlistIndex) || other.playlistIndex == _this.playlistIndex)&&(identical(other.attempt, _this.attempt) || other.attempt == _this.attempt)&&(identical(other.bytesDownloaded, _this.bytesDownloaded) || other.bytesDownloaded == _this.bytesDownloaded)&&(identical(other.totalBytes, _this.totalBytes) || other.totalBytes == _this.totalBytes)&&(identical(other.speedText, _this.speedText) || other.speedText == _this.speedText)&&const DeepCollectionEquality().equals(other.speedSamples, _this.speedSamples)&&(identical(other.etaSeconds, _this.etaSeconds) || other.etaSeconds == _this.etaSeconds)&&(identical(other.filePath, _this.filePath) || other.filePath == _this.filePath)&&(identical(other.errorMessage, _this.errorMessage) || other.errorMessage == _this.errorMessage)&&(identical(other.extraArgs, _this.extraArgs) || other.extraArgs == _this.extraArgs)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt)&&(identical(other.filenameTemplate, _this.filenameTemplate) || other.filenameTemplate == _this.filenameTemplate)&&(identical(other.config, _this.config) || other.config == _this.config)&&(identical(other.saved, _this.saved) || other.saved == _this.saved)&&(identical(other.companionTaskId, _this.companionTaskId) || other.companionTaskId == _this.companionTaskId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as DownloadTask;
-  return Object.hashAll([runtimeType,_this.id,_this.url,_this.title,_this.formatId,_this.formatLabel,_this.formatExtension,_this.formatTier,_this.status,_this.createdAt,_this.progress,_this.thumbnailUrl,_this.playlistId,_this.playlistTitle,_this.playlistIndex,_this.attempt,_this.bytesDownloaded,_this.totalBytes,_this.speedText,_this.etaSeconds,_this.filePath,_this.errorMessage,_this.extraArgs,_this.scheduledAt,_this.filenameTemplate,_this.config,_this.saved,_this.companionTaskId]);
+  return Object.hashAll([runtimeType,_this.id,_this.url,_this.title,_this.formatId,_this.formatLabel,_this.formatExtension,_this.formatTier,_this.status,_this.createdAt,_this.progress,_this.thumbnailUrl,_this.playlistId,_this.playlistTitle,_this.playlistIndex,_this.attempt,_this.bytesDownloaded,_this.totalBytes,_this.speedText,const DeepCollectionEquality().hash(_this.speedSamples),_this.etaSeconds,_this.filePath,_this.errorMessage,_this.extraArgs,_this.scheduledAt,_this.filenameTemplate,_this.config,_this.saved,_this.companionTaskId]);
 }
 
 @override
 String toString() {
   final _this = this as DownloadTask;
-  return 'DownloadTask(id: ${_this.id}, url: ${_this.url}, title: ${_this.title}, formatId: ${_this.formatId}, formatLabel: ${_this.formatLabel}, formatExtension: ${_this.formatExtension}, formatTier: ${_this.formatTier}, status: ${_this.status}, createdAt: ${_this.createdAt}, progress: ${_this.progress}, thumbnailUrl: ${_this.thumbnailUrl}, playlistId: ${_this.playlistId}, playlistTitle: ${_this.playlistTitle}, playlistIndex: ${_this.playlistIndex}, attempt: ${_this.attempt}, bytesDownloaded: ${_this.bytesDownloaded}, totalBytes: ${_this.totalBytes}, speedText: ${_this.speedText}, etaSeconds: ${_this.etaSeconds}, filePath: ${_this.filePath}, errorMessage: ${_this.errorMessage}, extraArgs: ${_this.extraArgs}, scheduledAt: ${_this.scheduledAt}, filenameTemplate: ${_this.filenameTemplate}, config: ${_this.config}, saved: ${_this.saved}, companionTaskId: ${_this.companionTaskId})';
+  return 'DownloadTask(id: ${_this.id}, url: ${_this.url}, title: ${_this.title}, formatId: ${_this.formatId}, formatLabel: ${_this.formatLabel}, formatExtension: ${_this.formatExtension}, formatTier: ${_this.formatTier}, status: ${_this.status}, createdAt: ${_this.createdAt}, progress: ${_this.progress}, thumbnailUrl: ${_this.thumbnailUrl}, playlistId: ${_this.playlistId}, playlistTitle: ${_this.playlistTitle}, playlistIndex: ${_this.playlistIndex}, attempt: ${_this.attempt}, bytesDownloaded: ${_this.bytesDownloaded}, totalBytes: ${_this.totalBytes}, speedText: ${_this.speedText}, speedSamples: ${_this.speedSamples}, etaSeconds: ${_this.etaSeconds}, filePath: ${_this.filePath}, errorMessage: ${_this.errorMessage}, extraArgs: ${_this.extraArgs}, scheduledAt: ${_this.scheduledAt}, filenameTemplate: ${_this.filenameTemplate}, config: ${_this.config}, saved: ${_this.saved}, companionTaskId: ${_this.companionTaskId})';
 }
 
 
@@ -61,7 +63,7 @@ abstract mixin class $DownloadTaskCopyWith<$Res>  {
   factory $DownloadTaskCopyWith(DownloadTask value, $Res Function(DownloadTask) _then) = _$DownloadTaskCopyWithImpl;
 @useResult
 $Res call({
- String id, String url, String title, String formatId, String? formatLabel, String? formatExtension, String? formatTier, DownloadStatus status, DateTime createdAt, double progress, String? thumbnailUrl, String? playlistId, String? playlistTitle, int? playlistIndex, int attempt, int? bytesDownloaded, int? totalBytes, String? speedText, double? etaSeconds, String? filePath, String? errorMessage, String extraArgs, DateTime? scheduledAt, String filenameTemplate, DownloadConfig? config, bool saved, String? companionTaskId
+ String id, String url, String title, String formatId, String? formatLabel, String? formatExtension, String? formatTier, DownloadStatus status, DateTime createdAt, double progress, String? thumbnailUrl, String? playlistId, String? playlistTitle, int? playlistIndex, int attempt, int? bytesDownloaded, int? totalBytes, String? speedText, List<double> speedSamples, double? etaSeconds, String? filePath, String? errorMessage, String extraArgs, DateTime? scheduledAt, String filenameTemplate, DownloadConfig? config, bool saved, String? companionTaskId
 });
 
 
@@ -78,7 +80,7 @@ class _$DownloadTaskCopyWithImpl<$Res>
 
 /// Create a copy of DownloadTask
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? url = null,Object? title = null,Object? formatId = null,Object? formatLabel = freezed,Object? formatExtension = freezed,Object? formatTier = freezed,Object? status = null,Object? createdAt = null,Object? progress = null,Object? thumbnailUrl = freezed,Object? playlistId = freezed,Object? playlistTitle = freezed,Object? playlistIndex = freezed,Object? attempt = null,Object? bytesDownloaded = freezed,Object? totalBytes = freezed,Object? speedText = freezed,Object? etaSeconds = freezed,Object? filePath = freezed,Object? errorMessage = freezed,Object? extraArgs = null,Object? scheduledAt = freezed,Object? filenameTemplate = null,Object? config = freezed,Object? saved = null,Object? companionTaskId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? url = null,Object? title = null,Object? formatId = null,Object? formatLabel = freezed,Object? formatExtension = freezed,Object? formatTier = freezed,Object? status = null,Object? createdAt = null,Object? progress = null,Object? thumbnailUrl = freezed,Object? playlistId = freezed,Object? playlistTitle = freezed,Object? playlistIndex = freezed,Object? attempt = null,Object? bytesDownloaded = freezed,Object? totalBytes = freezed,Object? speedText = freezed,Object? speedSamples = null,Object? etaSeconds = freezed,Object? filePath = freezed,Object? errorMessage = freezed,Object? extraArgs = null,Object? scheduledAt = freezed,Object? filenameTemplate = null,Object? config = freezed,Object? saved = null,Object? companionTaskId = freezed,}) {
   return _then(DownloadTask(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
@@ -98,7 +100,8 @@ as int?,attempt: null == attempt ? _self.attempt : attempt // ignore: cast_nulla
 as int,bytesDownloaded: freezed == bytesDownloaded ? _self.bytesDownloaded : bytesDownloaded // ignore: cast_nullable_to_non_nullable
 as int?,totalBytes: freezed == totalBytes ? _self.totalBytes : totalBytes // ignore: cast_nullable_to_non_nullable
 as int?,speedText: freezed == speedText ? _self.speedText : speedText // ignore: cast_nullable_to_non_nullable
-as String?,etaSeconds: freezed == etaSeconds ? _self.etaSeconds : etaSeconds // ignore: cast_nullable_to_non_nullable
+as String?,speedSamples: null == speedSamples ? _self.speedSamples : speedSamples // ignore: cast_nullable_to_non_nullable
+as List<double>,etaSeconds: freezed == etaSeconds ? _self.etaSeconds : etaSeconds // ignore: cast_nullable_to_non_nullable
 as double?,filePath: freezed == filePath ? _self.filePath : filePath // ignore: cast_nullable_to_non_nullable
 as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,extraArgs: null == extraArgs ? _self.extraArgs : extraArgs // ignore: cast_nullable_to_non_nullable
@@ -204,10 +207,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String url,  String title,  String formatId,  String? formatLabel,  String? formatExtension,  String? formatTier,  DownloadStatus status,  DateTime createdAt,  double progress,  String? thumbnailUrl,  String? playlistId,  String? playlistTitle,  int? playlistIndex,  int attempt,  int? bytesDownloaded,  int? totalBytes,  String? speedText,  double? etaSeconds,  String? filePath,  String? errorMessage,  String extraArgs,  DateTime? scheduledAt,  String filenameTemplate,  DownloadConfig? config,  bool saved,  String? companionTaskId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String url,  String title,  String formatId,  String? formatLabel,  String? formatExtension,  String? formatTier,  DownloadStatus status,  DateTime createdAt,  double progress,  String? thumbnailUrl,  String? playlistId,  String? playlistTitle,  int? playlistIndex,  int attempt,  int? bytesDownloaded,  int? totalBytes,  String? speedText,  List<double> speedSamples,  double? etaSeconds,  String? filePath,  String? errorMessage,  String extraArgs,  DateTime? scheduledAt,  String filenameTemplate,  DownloadConfig? config,  bool saved,  String? companionTaskId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DownloadTask() when $default != null:
-return $default(_that.id,_that.url,_that.title,_that.formatId,_that.formatLabel,_that.formatExtension,_that.formatTier,_that.status,_that.createdAt,_that.progress,_that.thumbnailUrl,_that.playlistId,_that.playlistTitle,_that.playlistIndex,_that.attempt,_that.bytesDownloaded,_that.totalBytes,_that.speedText,_that.etaSeconds,_that.filePath,_that.errorMessage,_that.extraArgs,_that.scheduledAt,_that.filenameTemplate,_that.config,_that.saved,_that.companionTaskId);case _:
+return $default(_that.id,_that.url,_that.title,_that.formatId,_that.formatLabel,_that.formatExtension,_that.formatTier,_that.status,_that.createdAt,_that.progress,_that.thumbnailUrl,_that.playlistId,_that.playlistTitle,_that.playlistIndex,_that.attempt,_that.bytesDownloaded,_that.totalBytes,_that.speedText,_that.speedSamples,_that.etaSeconds,_that.filePath,_that.errorMessage,_that.extraArgs,_that.scheduledAt,_that.filenameTemplate,_that.config,_that.saved,_that.companionTaskId);case _:
   return orElse();
 
 }
@@ -225,10 +228,10 @@ return $default(_that.id,_that.url,_that.title,_that.formatId,_that.formatLabel,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String url,  String title,  String formatId,  String? formatLabel,  String? formatExtension,  String? formatTier,  DownloadStatus status,  DateTime createdAt,  double progress,  String? thumbnailUrl,  String? playlistId,  String? playlistTitle,  int? playlistIndex,  int attempt,  int? bytesDownloaded,  int? totalBytes,  String? speedText,  double? etaSeconds,  String? filePath,  String? errorMessage,  String extraArgs,  DateTime? scheduledAt,  String filenameTemplate,  DownloadConfig? config,  bool saved,  String? companionTaskId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String url,  String title,  String formatId,  String? formatLabel,  String? formatExtension,  String? formatTier,  DownloadStatus status,  DateTime createdAt,  double progress,  String? thumbnailUrl,  String? playlistId,  String? playlistTitle,  int? playlistIndex,  int attempt,  int? bytesDownloaded,  int? totalBytes,  String? speedText,  List<double> speedSamples,  double? etaSeconds,  String? filePath,  String? errorMessage,  String extraArgs,  DateTime? scheduledAt,  String filenameTemplate,  DownloadConfig? config,  bool saved,  String? companionTaskId)  $default,) {final _that = this;
 switch (_that) {
 case _DownloadTask():
-return $default(_that.id,_that.url,_that.title,_that.formatId,_that.formatLabel,_that.formatExtension,_that.formatTier,_that.status,_that.createdAt,_that.progress,_that.thumbnailUrl,_that.playlistId,_that.playlistTitle,_that.playlistIndex,_that.attempt,_that.bytesDownloaded,_that.totalBytes,_that.speedText,_that.etaSeconds,_that.filePath,_that.errorMessage,_that.extraArgs,_that.scheduledAt,_that.filenameTemplate,_that.config,_that.saved,_that.companionTaskId);case _:
+return $default(_that.id,_that.url,_that.title,_that.formatId,_that.formatLabel,_that.formatExtension,_that.formatTier,_that.status,_that.createdAt,_that.progress,_that.thumbnailUrl,_that.playlistId,_that.playlistTitle,_that.playlistIndex,_that.attempt,_that.bytesDownloaded,_that.totalBytes,_that.speedText,_that.speedSamples,_that.etaSeconds,_that.filePath,_that.errorMessage,_that.extraArgs,_that.scheduledAt,_that.filenameTemplate,_that.config,_that.saved,_that.companionTaskId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -245,10 +248,10 @@ return $default(_that.id,_that.url,_that.title,_that.formatId,_that.formatLabel,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String url,  String title,  String formatId,  String? formatLabel,  String? formatExtension,  String? formatTier,  DownloadStatus status,  DateTime createdAt,  double progress,  String? thumbnailUrl,  String? playlistId,  String? playlistTitle,  int? playlistIndex,  int attempt,  int? bytesDownloaded,  int? totalBytes,  String? speedText,  double? etaSeconds,  String? filePath,  String? errorMessage,  String extraArgs,  DateTime? scheduledAt,  String filenameTemplate,  DownloadConfig? config,  bool saved,  String? companionTaskId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String url,  String title,  String formatId,  String? formatLabel,  String? formatExtension,  String? formatTier,  DownloadStatus status,  DateTime createdAt,  double progress,  String? thumbnailUrl,  String? playlistId,  String? playlistTitle,  int? playlistIndex,  int attempt,  int? bytesDownloaded,  int? totalBytes,  String? speedText,  List<double> speedSamples,  double? etaSeconds,  String? filePath,  String? errorMessage,  String extraArgs,  DateTime? scheduledAt,  String filenameTemplate,  DownloadConfig? config,  bool saved,  String? companionTaskId)?  $default,) {final _that = this;
 switch (_that) {
 case _DownloadTask() when $default != null:
-return $default(_that.id,_that.url,_that.title,_that.formatId,_that.formatLabel,_that.formatExtension,_that.formatTier,_that.status,_that.createdAt,_that.progress,_that.thumbnailUrl,_that.playlistId,_that.playlistTitle,_that.playlistIndex,_that.attempt,_that.bytesDownloaded,_that.totalBytes,_that.speedText,_that.etaSeconds,_that.filePath,_that.errorMessage,_that.extraArgs,_that.scheduledAt,_that.filenameTemplate,_that.config,_that.saved,_that.companionTaskId);case _:
+return $default(_that.id,_that.url,_that.title,_that.formatId,_that.formatLabel,_that.formatExtension,_that.formatTier,_that.status,_that.createdAt,_that.progress,_that.thumbnailUrl,_that.playlistId,_that.playlistTitle,_that.playlistIndex,_that.attempt,_that.bytesDownloaded,_that.totalBytes,_that.speedText,_that.speedSamples,_that.etaSeconds,_that.filePath,_that.errorMessage,_that.extraArgs,_that.scheduledAt,_that.filenameTemplate,_that.config,_that.saved,_that.companionTaskId);case _:
   return null;
 
 }
@@ -260,7 +263,7 @@ return $default(_that.id,_that.url,_that.title,_that.formatId,_that.formatLabel,
 @JsonSerializable()
 
 class _DownloadTask implements DownloadTask {
-  const _DownloadTask({required this.id, required this.url, required this.title, required this.formatId, this.formatLabel, this.formatExtension, this.formatTier, required this.status, required this.createdAt, this.progress = 0.0, this.thumbnailUrl, this.playlistId, this.playlistTitle, this.playlistIndex, this.attempt = 0, this.bytesDownloaded, this.totalBytes, this.speedText, this.etaSeconds, this.filePath, this.errorMessage, this.extraArgs = '', this.scheduledAt, this.filenameTemplate = '', this.config, this.saved = false, this.companionTaskId});
+  const _DownloadTask({required this.id, required this.url, required this.title, required this.formatId, this.formatLabel, this.formatExtension, this.formatTier, required this.status, required this.createdAt, this.progress = 0.0, this.thumbnailUrl, this.playlistId, this.playlistTitle, this.playlistIndex, this.attempt = 0, this.bytesDownloaded, this.totalBytes, this.speedText,  List<double> speedSamples = const <double>[], this.etaSeconds, this.filePath, this.errorMessage, this.extraArgs = '', this.scheduledAt, this.filenameTemplate = '', this.config, this.saved = false, this.companionTaskId}): _speedSamples = speedSamples;
   factory _DownloadTask.fromJson(Map<String, dynamic> json) => _$DownloadTaskFromJson(json);
 
 @override final  String id;
@@ -282,6 +285,17 @@ class _DownloadTask implements DownloadTask {
 @override final  int? bytesDownloaded;
 @override final  int? totalBytes;
 @override final  String? speedText;
+/// Recent download speed samples in bytes/second for a trend sparkline.
+/// Capped at 60 samples.
+ final  List<double> _speedSamples;
+/// Recent download speed samples in bytes/second for a trend sparkline.
+/// Capped at 60 samples.
+@override@JsonKey() List<double> get speedSamples {
+  if (_speedSamples is EqualUnmodifiableListView) return _speedSamples;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_speedSamples);
+}
+
 @override final  double? etaSeconds;
 @override final  String? filePath;
 @override final  String? errorMessage;
@@ -311,18 +325,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DownloadTask&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.title, title) || other.title == title)&&(identical(other.formatId, formatId) || other.formatId == formatId)&&(identical(other.formatLabel, formatLabel) || other.formatLabel == formatLabel)&&(identical(other.formatExtension, formatExtension) || other.formatExtension == formatExtension)&&(identical(other.formatTier, formatTier) || other.formatTier == formatTier)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.playlistId, playlistId) || other.playlistId == playlistId)&&(identical(other.playlistTitle, playlistTitle) || other.playlistTitle == playlistTitle)&&(identical(other.playlistIndex, playlistIndex) || other.playlistIndex == playlistIndex)&&(identical(other.attempt, attempt) || other.attempt == attempt)&&(identical(other.bytesDownloaded, bytesDownloaded) || other.bytesDownloaded == bytesDownloaded)&&(identical(other.totalBytes, totalBytes) || other.totalBytes == totalBytes)&&(identical(other.speedText, speedText) || other.speedText == speedText)&&(identical(other.etaSeconds, etaSeconds) || other.etaSeconds == etaSeconds)&&(identical(other.filePath, filePath) || other.filePath == filePath)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.extraArgs, extraArgs) || other.extraArgs == extraArgs)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.filenameTemplate, filenameTemplate) || other.filenameTemplate == filenameTemplate)&&(identical(other.config, config) || other.config == config)&&(identical(other.saved, saved) || other.saved == saved)&&(identical(other.companionTaskId, companionTaskId) || other.companionTaskId == companionTaskId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DownloadTask&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.title, title) || other.title == title)&&(identical(other.formatId, formatId) || other.formatId == formatId)&&(identical(other.formatLabel, formatLabel) || other.formatLabel == formatLabel)&&(identical(other.formatExtension, formatExtension) || other.formatExtension == formatExtension)&&(identical(other.formatTier, formatTier) || other.formatTier == formatTier)&&(identical(other.status, status) || other.status == status)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.playlistId, playlistId) || other.playlistId == playlistId)&&(identical(other.playlistTitle, playlistTitle) || other.playlistTitle == playlistTitle)&&(identical(other.playlistIndex, playlistIndex) || other.playlistIndex == playlistIndex)&&(identical(other.attempt, attempt) || other.attempt == attempt)&&(identical(other.bytesDownloaded, bytesDownloaded) || other.bytesDownloaded == bytesDownloaded)&&(identical(other.totalBytes, totalBytes) || other.totalBytes == totalBytes)&&(identical(other.speedText, speedText) || other.speedText == speedText)&&const DeepCollectionEquality().equals(other.speedSamples, _speedSamples)&&(identical(other.etaSeconds, etaSeconds) || other.etaSeconds == etaSeconds)&&(identical(other.filePath, filePath) || other.filePath == filePath)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.extraArgs, extraArgs) || other.extraArgs == extraArgs)&&(identical(other.scheduledAt, scheduledAt) || other.scheduledAt == scheduledAt)&&(identical(other.filenameTemplate, filenameTemplate) || other.filenameTemplate == filenameTemplate)&&(identical(other.config, config) || other.config == config)&&(identical(other.saved, saved) || other.saved == saved)&&(identical(other.companionTaskId, companionTaskId) || other.companionTaskId == companionTaskId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,url,title,formatId,formatLabel,formatExtension,formatTier,status,createdAt,progress,thumbnailUrl,playlistId,playlistTitle,playlistIndex,attempt,bytesDownloaded,totalBytes,speedText,etaSeconds,filePath,errorMessage,extraArgs,scheduledAt,filenameTemplate,config,saved,companionTaskId]);
+    return Object.hashAll([runtimeType,id,url,title,formatId,formatLabel,formatExtension,formatTier,status,createdAt,progress,thumbnailUrl,playlistId,playlistTitle,playlistIndex,attempt,bytesDownloaded,totalBytes,speedText,const DeepCollectionEquality().hash(_speedSamples),etaSeconds,filePath,errorMessage,extraArgs,scheduledAt,filenameTemplate,config,saved,companionTaskId]);
 }
 
 @override
 String toString() {
-    return 'DownloadTask(id: $id, url: $url, title: $title, formatId: $formatId, formatLabel: $formatLabel, formatExtension: $formatExtension, formatTier: $formatTier, status: $status, createdAt: $createdAt, progress: $progress, thumbnailUrl: $thumbnailUrl, playlistId: $playlistId, playlistTitle: $playlistTitle, playlistIndex: $playlistIndex, attempt: $attempt, bytesDownloaded: $bytesDownloaded, totalBytes: $totalBytes, speedText: $speedText, etaSeconds: $etaSeconds, filePath: $filePath, errorMessage: $errorMessage, extraArgs: $extraArgs, scheduledAt: $scheduledAt, filenameTemplate: $filenameTemplate, config: $config, saved: $saved, companionTaskId: $companionTaskId)';
+    return 'DownloadTask(id: $id, url: $url, title: $title, formatId: $formatId, formatLabel: $formatLabel, formatExtension: $formatExtension, formatTier: $formatTier, status: $status, createdAt: $createdAt, progress: $progress, thumbnailUrl: $thumbnailUrl, playlistId: $playlistId, playlistTitle: $playlistTitle, playlistIndex: $playlistIndex, attempt: $attempt, bytesDownloaded: $bytesDownloaded, totalBytes: $totalBytes, speedText: $speedText, speedSamples: $speedSamples, etaSeconds: $etaSeconds, filePath: $filePath, errorMessage: $errorMessage, extraArgs: $extraArgs, scheduledAt: $scheduledAt, filenameTemplate: $filenameTemplate, config: $config, saved: $saved, companionTaskId: $companionTaskId)';
 }
 
 
@@ -333,7 +347,7 @@ abstract mixin class _$DownloadTaskCopyWith<$Res> implements $DownloadTaskCopyWi
   factory _$DownloadTaskCopyWith(_DownloadTask value, $Res Function(_DownloadTask) _then) = __$DownloadTaskCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String url, String title, String formatId, String? formatLabel, String? formatExtension, String? formatTier, DownloadStatus status, DateTime createdAt, double progress, String? thumbnailUrl, String? playlistId, String? playlistTitle, int? playlistIndex, int attempt, int? bytesDownloaded, int? totalBytes, String? speedText, double? etaSeconds, String? filePath, String? errorMessage, String extraArgs, DateTime? scheduledAt, String filenameTemplate, DownloadConfig? config, bool saved, String? companionTaskId
+ String id, String url, String title, String formatId, String? formatLabel, String? formatExtension, String? formatTier, DownloadStatus status, DateTime createdAt, double progress, String? thumbnailUrl, String? playlistId, String? playlistTitle, int? playlistIndex, int attempt, int? bytesDownloaded, int? totalBytes, String? speedText, List<double> speedSamples, double? etaSeconds, String? filePath, String? errorMessage, String extraArgs, DateTime? scheduledAt, String filenameTemplate, DownloadConfig? config, bool saved, String? companionTaskId
 });
 
 
@@ -350,7 +364,7 @@ class __$DownloadTaskCopyWithImpl<$Res>
 
 /// Create a copy of DownloadTask
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? url = null,Object? title = null,Object? formatId = null,Object? formatLabel = freezed,Object? formatExtension = freezed,Object? formatTier = freezed,Object? status = null,Object? createdAt = null,Object? progress = null,Object? thumbnailUrl = freezed,Object? playlistId = freezed,Object? playlistTitle = freezed,Object? playlistIndex = freezed,Object? attempt = null,Object? bytesDownloaded = freezed,Object? totalBytes = freezed,Object? speedText = freezed,Object? etaSeconds = freezed,Object? filePath = freezed,Object? errorMessage = freezed,Object? extraArgs = null,Object? scheduledAt = freezed,Object? filenameTemplate = null,Object? config = freezed,Object? saved = null,Object? companionTaskId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? url = null,Object? title = null,Object? formatId = null,Object? formatLabel = freezed,Object? formatExtension = freezed,Object? formatTier = freezed,Object? status = null,Object? createdAt = null,Object? progress = null,Object? thumbnailUrl = freezed,Object? playlistId = freezed,Object? playlistTitle = freezed,Object? playlistIndex = freezed,Object? attempt = null,Object? bytesDownloaded = freezed,Object? totalBytes = freezed,Object? speedText = freezed,Object? speedSamples = null,Object? etaSeconds = freezed,Object? filePath = freezed,Object? errorMessage = freezed,Object? extraArgs = null,Object? scheduledAt = freezed,Object? filenameTemplate = null,Object? config = freezed,Object? saved = null,Object? companionTaskId = freezed,}) {
   return _then(_DownloadTask(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
@@ -370,7 +384,8 @@ as int?,attempt: null == attempt ? _self.attempt : attempt // ignore: cast_nulla
 as int,bytesDownloaded: freezed == bytesDownloaded ? _self.bytesDownloaded : bytesDownloaded // ignore: cast_nullable_to_non_nullable
 as int?,totalBytes: freezed == totalBytes ? _self.totalBytes : totalBytes // ignore: cast_nullable_to_non_nullable
 as int?,speedText: freezed == speedText ? _self.speedText : speedText // ignore: cast_nullable_to_non_nullable
-as String?,etaSeconds: freezed == etaSeconds ? _self.etaSeconds : etaSeconds // ignore: cast_nullable_to_non_nullable
+as String?,speedSamples: null == speedSamples ? _self._speedSamples : speedSamples // ignore: cast_nullable_to_non_nullable
+as List<double>,etaSeconds: freezed == etaSeconds ? _self.etaSeconds : etaSeconds // ignore: cast_nullable_to_non_nullable
 as double?,filePath: freezed == filePath ? _self.filePath : filePath // ignore: cast_nullable_to_non_nullable
 as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,extraArgs: null == extraArgs ? _self.extraArgs : extraArgs // ignore: cast_nullable_to_non_nullable

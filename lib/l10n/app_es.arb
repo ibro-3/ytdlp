@@ -710,5 +710,49 @@
   "railModeExpanded": "Siempre expandida",
   "sideSheetPickerSetting": "Selector de formato lateral en ventanas anchas",
   "toggleNavigationRail": "Mostrar u ocultar etiquetas de navegación",
-  "resetPaneWidth": "Restablecer ancho del panel"
+  "resetPaneWidth": "Restablecer ancho del panel",
+  "searching": "Buscando…",
+  "sourceInterval": "Repetir cada (N)",
+  "sourceWeekdays": "Días de la semana",
+  "sourceDayOfMonth": "Día del mes (0 = cualquiera)",
+  "sourceMaxRuns": "Ejecuciones máximas (0 = ilimitado)",
+  "deleteSource": "Eliminar fuente",
+  "weekdayMon": "Lun",
+  "weekdayTue": "Mar",
+  "weekdayWed": "Mié",
+  "weekdayThu": "Jue",
+  "weekdayFri": "Vie",
+  "weekdaySat": "Sáb",
+  "weekdaySun": "Dom",
+  "cardSectionAudio": "Opciones de audio",
+  "cardSectionVideo": "Opciones de vídeo",
+  "cookiesEmpty": "Pega primero el contenido de las cookies",
+  "updateCheckFailed": "No se pudieron comprobar las actualizaciones",
+  "filesClearFailed": "No se pudieron eliminar {count} archivo(s)",
+  "@filesClearFailed": {
+    "description": "Se informa cuando no se pudieron eliminar uno o más archivos temporales.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareInspectFailed": "No se pudieron cargar los detalles de este enlace",
+  "copy": "Copiar",
+  "increaseFontSize": "Aumentar tamaño del texto",
+  "decreaseFontSize": "Reducir tamaño del texto",
+  "clearSchedule": "Quitar programación",
+  "clearLogs": "Borrar registros",
+  "clearLogsBody": "Se eliminarán todos los registros de descarga. Esto no se puede deshacer.",
+  "noFormats": "No hay formatos disponibles",
+  "noPlaylistEntries": "No hay elementos reproducibles en esta lista",
+  "loadFailed": "No se pudo cargar",
+  "confirmDelete": "¿Eliminar este elemento?",
+  "recentCompletions": "Completados recientemente",
+  "contrastLevel": "Contraste",
+  "contrastStandard": "Estándar",
+  "contrastMedium": "Medio",
+  "contrastHigh": "Alto",
+  "clearSearch": "Borrar búsqueda",
+  "filtersLabel": "Filtrar"
 }

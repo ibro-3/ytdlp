@@ -6,10 +6,12 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/fdroid.dart';
 import '../../../core/l10n.dart';
 import '../../../core/platform.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../shared/confirm.dart';
 import '../../../shared/connected_button_group.dart';
 import '../../download/data/binary_resolver.dart';
 import '../../download/application/download_controller.dart';
@@ -283,14 +285,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () => showUpdateManager(context, settings),
-                        icon: const Icon(Icons.system_update_alt),
-                        label: Text(l10n.manageUpdates),
+                    if (!kFdroid)
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () => showUpdateManager(context, settings),
+                          icon: const Icon(Icons.system_update_alt),
+                          label: Text(l10n.manageUpdates),
+                        ),
                       ),
-                    ),
                     const SizedBox(height: 12),
                     _CommandTemplatesSection(),
                     const SizedBox(height: 12),
@@ -359,7 +362,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const SizedBox(height: 8),
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
@@ -375,6 +377,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         onPressed: () => context.go('/terminal'),
                         icon: const Icon(Icons.terminal),
                         label: Text(l10n.terminalTitle),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: () => context.go('/files-manager'),
+                        icon: const Icon(Icons.folder_open),
+                        label: Text(l10n.filesManager),
                       ),
                     ),
                   ],
@@ -477,6 +488,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             .read(settingsProvider.notifier)
                             .setDynamicColor(value),
                       ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(l10n.contrastLevel, style: theme.titleSmall),
+                    const SizedBox(height: 12),
+                    ConnectedButtonGroup<String>(
+                      options: [
+                        ('standard', l10n.contrastStandard),
+                        ('medium', l10n.contrastMedium),
+                        ('high', l10n.contrastHigh),
+                      ],
+                      selected: settings.contrastLevel,
+                      onChanged: (value) => ref
+                          .read(settingsProvider.notifier)
+                          .setContrastLevel(value),
                     ),
                     const SizedBox(height: 8),
                     Text(l10n.railModeSetting, style: theme.titleSmall),
@@ -1079,7 +1104,17 @@ class _CommandTemplatesSection extends ConsumerWidget {
                     IconButton(
                       icon: const Icon(Icons.delete_outline),
                       tooltip: l10n.deleteTemplate,
-                      onPressed: () => _deleteTemplate(ref, template.id),
+                      onPressed: () async {
+                        final confirmed = await showConfirmDialog(
+                          context,
+                          title: l10n.deleteTemplate,
+                          message: l10n.confirmDelete,
+                          confirmLabel: l10n.delete,
+                          cancelLabel: l10n.cancel,
+                          destructive: true,
+                        );
+                        if (confirmed) _deleteTemplate(ref, template.id);
+                      },
                     ),
                   ],
                 ),

@@ -18,7 +18,7 @@ if [[ "${QUICK:-0}" != "1" ]]; then
   flutter build linux --release
   echo "== android release (split ABI) =="
   flutter build apk --release --split-per-abi \
-    --target-platform android-arm64,android-x64
+    --flavor full --target-platform android-arm64,android-x64
 fi
 
 echo "All checks passed."

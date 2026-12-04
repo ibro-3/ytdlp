@@ -6,6 +6,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'app.dart';
 import 'core/deep_link.dart';
+import 'core/fdroid.dart';
 import 'core/platform.dart';
 import 'core/providers.dart';
 import 'features/download/application/download_controller.dart';
@@ -50,7 +51,7 @@ Future<void> main() async {
   unawaited(
     Future<void>.delayed(const Duration(seconds: 2), () async {
       final settings = container.read(settingsProvider);
-      if (!settings.updating.autoUpdate) return;
+      if (kFdroid || !settings.updating.autoUpdate) return;
       try {
         final service = container.read(snarfServiceProvider);
         final binary = await service.resolveBinary(settings.ytDlpPath);

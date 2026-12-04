@@ -82,11 +82,13 @@ class SnarfApp extends ConsumerWidget {
             brightness: Brightness.light,
             dynamicScheme: lightDynamic,
             dynamicColor: settings.dynamicColor,
+            contrastLevel: _contrastLevel(settings.contrastLevel),
           ),
           darkTheme: AppTheme.build(
             brightness: Brightness.dark,
             dynamicScheme: darkDynamic,
             dynamicColor: settings.dynamicColor,
+            contrastLevel: _contrastLevel(settings.contrastLevel),
           ),
           themeMode: settings.themeModeEnum,
           routerConfig: router,
@@ -153,3 +155,9 @@ class _FocusLibrarySearchAction extends Action<_FocusLibrarySearchIntent> {
     return null;
   }
 }
+
+double _contrastLevel(String level) => switch (level) {
+  'medium' => ContrastLevel.medium,
+  'high' => ContrastLevel.high,
+  _ => ContrastLevel.standard,
+};

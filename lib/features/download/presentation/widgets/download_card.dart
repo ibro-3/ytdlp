@@ -485,6 +485,7 @@ class _DownloadCardSheetState extends ConsumerState<DownloadCardSheet> {
                     ),
                     trailing: IconButton(
                       icon: const Icon(Icons.close),
+                      tooltip: l10n.clearSchedule,
                       onPressed: () => setState(() => _scheduledAt = null),
                     ),
                   ),

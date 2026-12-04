@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../shared/state_view.dart';
+import '../../../shared/confirm.dart';
 
 /// Browse raw yt-dlp logs. Logs are written for every failed download and,
 /// optionally, for successful ones in Settings → All options.
@@ -26,9 +28,19 @@ class LogsScreen extends ConsumerWidget {
         surfaceTintColor: Colors.transparent,
         actions: [
           IconButton(
-            tooltip: l10n.clearResults,
+            tooltip: l10n.clearLogs,
             icon: const Icon(Icons.delete_sweep_outlined),
             onPressed: () async {
+              final confirmed = await showConfirmDialog(
+                context,
+                title: l10n.clearLogs,
+                message: l10n.clearLogsBody,
+                confirmLabel: l10n.clear,
+                cancelLabel: l10n.cancel,
+                destructive: true,
+                icon: Icons.delete_sweep_outlined,
+              );
+              if (!confirmed || !context.mounted) return;
               for (final file in await service.list()) {
                 await service.delete(file);
               }
@@ -43,17 +55,17 @@ class LogsScreen extends ConsumerWidget {
       body: FutureBuilder<List<File>>(
         future: service.list(),
         builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return StateView.error(
+              title: l10n.loadFailed,
+              icon: Icons.error_outline,
+            );
+          }
           final files = snapshot.data ?? const <File>[];
           if (files.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppTokens.wideMargin),
-                child: Text(
-                  l10n.noLogs,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-              ),
+            return StateView.empty(
+              title: l10n.noLogs,
+              icon: Icons.article_outlined,
             );
           }
           return ListView.separated(
@@ -76,8 +88,17 @@ class LogsScreen extends ConsumerWidget {
                 onTap: () => _showLog(context, file, l10n.logWrap),
                 trailing: IconButton(
                   icon: const Icon(Icons.delete_outline),
+                  tooltip: l10n.delete,
                   onPressed: () async {
-                    await service.delete(file);
+                    final confirmed = await showConfirmDialog(
+                      context,
+                      title: l10n.delete,
+                      message: l10n.confirmDelete,
+                      confirmLabel: l10n.delete,
+                      cancelLabel: l10n.cancel,
+                      destructive: true,
+                    );
+                    if (confirmed) await service.delete(file);
                   },
                 ),
               );
@@ -116,15 +137,18 @@ class LogsScreen extends ConsumerWidget {
                     ),
                     IconButton(
                       icon: const Icon(Icons.text_increase),
+                      tooltip: l10nOf(context).increaseFontSize,
                       onPressed: () => setState(() => fontSize += 1),
                     ),
                     IconButton(
                       icon: const Icon(Icons.text_decrease),
+                      tooltip: l10nOf(context).decreaseFontSize,
                       onPressed: () => setState(() => fontSize -= 1),
                     ),
                     const Spacer(),
                     IconButton(
                       icon: const Icon(Icons.copy_all_outlined),
+                      tooltip: l10nOf(context).copy,
                       onPressed: () =>
                           Clipboard.setData(ClipboardData(text: content)),
                     ),

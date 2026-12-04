@@ -45,6 +45,10 @@ abstract class DownloadTask with _$DownloadTask {
     int? bytesDownloaded,
     int? totalBytes,
     String? speedText,
+
+    /// Recent download speed samples in bytes/second for a trend sparkline.
+    /// Capped at 60 samples.
+    @Default(<double>[]) List<double> speedSamples,
     double? etaSeconds,
     String? filePath,
     String? errorMessage,

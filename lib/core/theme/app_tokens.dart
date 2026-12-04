@@ -1,4 +1,3 @@
-import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// M3 design tokens used by this app.
@@ -16,8 +15,6 @@ abstract final class AppTokens {
   static const double radiusLg = 16;
   static const double radiusLgIncreased = 20;
   static const double radiusXl = 28;
-  static const double radiusXlIncreased = 32;
-  static const double radiusXxl = 48;
 
   static const BorderRadius radiusFull = BorderRadius.all(Radius.circular(720));
 
@@ -45,7 +42,6 @@ abstract final class AppTokens {
   // share of the available height so the window behind them stays visible.
   static const double pickerSheetMaxHeightFactor = 0.85;
   static const double listItemHeight = 72;
-  static const double loadingIndicatorSize = 48;
 
   // Extended FAB sizes (M3, components/fabs.md) — design decision: the app
   // uses a filled button for the URL form's primary action, not a FAB.
@@ -204,13 +200,4 @@ abstract final class AppType {
 abstract final class AppMotion {
   static SpringDescription get spatial => Springs.expressiveDefaultSpatial;
   static SpringDescription get effects => Springs.expressiveDefaultEffects;
-
-  /// Drives an [AnimationController] with a Material spring.
-  static SpringSimulation simulation({
-    required SpringDescription spring,
-    required double from,
-    required double to,
-  }) {
-    return SpringSimulation(spring, from, to, 0);
-  }
 }

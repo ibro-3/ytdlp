@@ -15,8 +15,10 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/url_validation.dart';
 import '../../../shared/connected_button_group.dart';
+import '../../library/presentation/library_actions.dart';
 import '../../../shared/pane_drag_handle.dart';
 import '../../../shared/spring_in.dart';
+import '../../../shared/state_view.dart';
 import '../../../shared/video_thumbnail.dart';
 import '../../settings/application/settings_controller.dart';
 import '../application/download_controller.dart';
@@ -783,6 +785,8 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
                 controller: _urlController,
                 focusNode: ref.watch(urlFieldFocusProvider),
                 keyboardType: TextInputType.url,
+                textInputAction: TextInputAction.search,
+                onSubmitted: (_) => _inspect(),
                 decoration: InputDecoration(
                   labelText: _isPlaylist ? l10n.playlistUrl : l10n.videoUrl,
                   hintText: l10n.urlHint,
@@ -839,7 +843,7 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
                     ),
                     const SizedBox(height: 8),
                     Align(
-                      alignment: Alignment.centerRight,
+                      alignment: AlignmentDirectional.centerEnd,
                       child: TextButton.icon(
                         onPressed: () => ref
                             .read(downloadControllerProvider.notifier)
@@ -854,8 +858,10 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
               Row(
                 children: [
                   TextButton.icon(
-                    onPressed: state.inspecting ? null : _inspect,
-                    icon: state.inspecting
+                    onPressed: state.inspecting || state.searching
+                        ? null
+                        : _inspect,
+                    icon: state.inspecting || state.searching
                         ? SizedBox(
                             width: 18,
                             height: 18,
@@ -866,7 +872,11 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
                           )
                         : const Icon(Icons.search),
                     label: Text(
-                      state.inspecting ? l10n.checking : l10n.inspect,
+                      state.inspecting
+                          ? l10n.checking
+                          : state.searching
+                          ? l10n.searching
+                          : l10n.inspect,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -877,6 +887,14 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
                   ),
                 ],
               ),
+              if (state.searching)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Semantics(
+                    label: l10n.searching,
+                    child: const LinearProgressIndicator(),
+                  ),
+                ),
             ],
           ),
         ),
@@ -1074,39 +1092,10 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
         ],
         if (tasks.isEmpty)
           SpringIn(
-            child: Container(
-              padding: const EdgeInsets.all(32),
-              decoration: BoxDecoration(
-                color: scheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(AppTokens.cardRadius),
-              ),
-              child: Column(
-                children: [
-                  // M3 containment: empty states use a large, low-emphasis
-                  // illustration with supporting text below.
-                  Icon(
-                    Icons.download_done_outlined,
-                    color: scheme.primary,
-                    size: 64,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    l10n.noActiveDownloads,
-                    style: AppType.titleMediumEmphasized.copyWith(
-                      color: scheme.onSurface,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.noActiveDownloadsHint,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
+            child: StateView.empty(
+              title: l10n.noActiveDownloads,
+              message: l10n.noActiveDownloadsHint,
+              icon: Icons.download_done_outlined,
             ),
           )
         else
@@ -1142,9 +1131,46 @@ class _DownloadScreenState extends ConsumerState<DownloadScreen>
               );
             },
           ),
+        if (_recentCompleted.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(l10n.recentCompletions, style: theme.textTheme.titleSmall),
+          const SizedBox(height: 8),
+          ..._recentCompleted.map(
+            (task) => ListTile(
+              dense: true,
+              leading: Icon(Icons.check_circle, color: scheme.primary),
+              title: Text(
+                task.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              subtitle: task.filePath == null
+                  ? null
+                  : Text(
+                      task.filePath!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+              trailing: task.filePath == null
+                  ? null
+                  : IconButton(
+                      icon: const Icon(Icons.open_in_new),
+                      tooltip: l10n.open,
+                      onPressed: () => LibraryActions.open(task),
+                    ),
+            ),
+          ),
+        ],
       ],
     );
   }
+
+  List<DownloadTask> get _recentCompleted => ref
+      .watch(downloadControllerProvider)
+      .tasks
+      .where((task) => task.status == DownloadStatus.completed && !task.saved)
+      .take(5)
+      .toList();
 }
 
 /// Empty-state recommendations feed.
@@ -1340,16 +1366,22 @@ class _ResultsPane extends StatelessWidget {
           ],
           if (failed.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: scheme.errorContainer,
-                borderRadius: BorderRadius.circular(AppTokens.radiusMd),
-              ),
-              child: Text(
-                l10n.failedSearches(failed.join(', ')),
-                style: theme.bodySmall?.copyWith(
-                  color: scheme.onErrorContainer,
+            Semantics(
+              container: true,
+              label: l10n.failedSearches(failed.join(', ')),
+              child: ExcludeSemantics(
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: scheme.errorContainer,
+                    borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+                  ),
+                  child: Text(
+                    l10n.failedSearches(failed.join(', ')),
+                    style: theme.bodySmall?.copyWith(
+                      color: scheme.onErrorContainer,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -1658,29 +1690,38 @@ class _ErrorBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: scheme.errorContainer,
-        borderRadius: BorderRadius.circular(AppTokens.cardRadius),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.error_outline, color: scheme.onErrorContainer),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              message,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: scheme.onErrorContainer),
+    // Alert semantics announce the failure once; the dismiss button keeps its
+    // own label so the error remains recoverable by screen-reader users.
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: message,
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: scheme.errorContainer,
+          borderRadius: BorderRadius.circular(AppTokens.cardRadius),
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.error_outline, color: scheme.onErrorContainer),
+            const SizedBox(width: 12),
+            Expanded(
+              child: ExcludeSemantics(
+                child: Text(
+                  message,
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: scheme.onErrorContainer),
+                ),
+              ),
             ),
-          ),
-          IconButton(
-            tooltip: l10nOf(context).dismiss,
-            icon: Icon(Icons.close, color: scheme.onErrorContainer),
-            onPressed: onDismiss,
-          ),
-        ],
+            IconButton(
+              tooltip: l10nOf(context).dismiss,
+              icon: Icon(Icons.close, color: scheme.onErrorContainer),
+              onPressed: onDismiss,
+            ),
+          ],
+        ),
       ),
     );
   }
